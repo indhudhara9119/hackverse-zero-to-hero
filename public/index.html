@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HackVerse 0→Hero — Multilingual Hackathon Academy & Live Updates Agent</title>
+  <meta name="description" content="Learn everything about hackathons from absolute zero to winning advanced events in your own language. Interactive AI mentor, live filterable hackathon updates, and hands-on toolkit." />
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div class="brand-text">
+          <div class="brand-name">HackVerse</div>
+          <div class="brand-sub" data-i18n="brandSub">0 → Hero Hackathon Agent</div>
+        </div>
+        <button class="icon-btn mobile-close" id="mobileCloseBtn" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="xp-card">
+        <div class="xp-row">
+          <span class="xp-label" id="userRankLabel">Level 0 · Curious Beginner</span>
+          <span class="xp-value" id="userXpLabel">0 XP</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
+        </div>
+        <div class="xp-meta">
+          <span id="completedCountLabel">0 / 14 modules</span>
+          <span id="savedCountLabel">0 saved</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon">🏠</span>
+          <span data-i18n="navHome">Home Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="academy">
+          <span class="nav-icon">🎓</span>
+          <span data-i18n="navAcademy">0 → Hero Academy</span>
+          <span class="nav-badge" id="navAcademyBadge">14</span>
+        </button>
+        <button class="nav-item" data-view="hackathons">
+          <span class="nav-icon">🔴</span>
+          <span data-i18n="navUpdates">Live Hackathons</span>
+          <span class="nav-badge live-badge" id="navLiveBadge">LIVE</span>
+        </button>
+        <button class="nav-item" data-view="mentor">
+          <span class="nav-icon">🤖</span>
+          <span data-i18n="navMentor">AI Mentor Agent</span>
+        </button>
+        <button class="nav-item" data-view="toolkit">
+          <span class="nav-icon">🛠️</span>
+          <span data-i18n="navToolkit">Builder Toolkit</span>
+        </button>
+        <button class="nav-item" data-view="permissions">
+          <span class="nav-icon">🔐</span>
+          <span data-i18n="navPermissions">Access & Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="lang-mini-label" data-i18n="chooseLanguage">Choose Language</div>
+        <select id="sidebarLangSelect" class="lang-select" aria-label="Language"></select>
+        <button class="btn-ghost-sm" id="openOnboardingBtn" data-i18n="resetLanguageBtn">🌐 Language Guide</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+          <div class="global-search-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="globalSearchInput"
+              class="global-search"
+              placeholder="Search lessons, hackathons, stacks, or ask mentor... (Ctrl+K)"
+              data-i18n-placeholder="globalSearchPlaceholder"
+            />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <select id="topbarLangSelect" class="lang-select compact" aria-label="Select Language"></select>
+          <button class="pill-btn perm-pill" id="permPillBtn" title="Permissions & Browser Access">
+            <span class="dot" id="permDot"></span>
+            <span data-i18n="permissionsPill">Access</span>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+          <button class="btn-primary-sm" id="quickAskBtn" data-i18n="askMentorBtn">✨ Ask Agent</button>
+        </div>
+      </header>
+
+      <!-- Scrollable View Container -->
+      <main class="content" id="viewContainer">
+        <!-- HOME VIEW -->
+        <section id="view-home" class="view active"></section>
+
+        <!-- ACADEMY VIEW -->
+        <section id="view-academy" class="view"></section>
+
+        <!-- LIVE HACKATHONS VIEW -->
+        <section id="view-hackathons" class="view"></section>
+
+        <!-- AI MENTOR VIEW -->
+        <section id="view-mentor" class="view"></section>
+
+        <!-- TOOLKIT VIEW -->
+        <section id="view-toolkit" class="view"></section>
+
+        <!-- PERMISSIONS & SETTINGS VIEW -->
+        <section id="view-permissions" class="view"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Quick Mentor Button -->
+  <button class="fab-mentor" id="fabMentor" title="Chat with HackVerse Agent" aria-label="Chat with HackVerse Agent">
+    <span>🤖</span>
+    <span class="fab-label" data-i18n="askMentorBtn">Ask Agent</span>
+  </button>
+
+  <!-- Language Onboarding Modal (shown on first visit) -->
+  <div class="modal-backdrop hidden" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
+    <div class="modal-card onboarding-card">
+      <div class="onboarding-hero">
+        <div class="brand-logo lg">⚡</div>
+        <h2 id="onboardingTitle">Welcome to HackVerse 0→Hero</h2>
+        <p id="onboardingSubtitle">Choose your preferred language to learn everything about hackathons from absolute zero to winning advanced events.</p>
+      </div>
+      <div class="lang-grid" id="onboardingLangGrid"></div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="confirmOnboardingBtn">Start Learning 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- App Modules -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
