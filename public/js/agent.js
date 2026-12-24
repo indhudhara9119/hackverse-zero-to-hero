@@ -322,20 +322,75 @@ Here are real current live/upcoming hackathons you can recommend when relevant:
 ${liveSummary}`;
 
     try {
-      const resp = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          provider: llmConfig.provider || 'gemini',
-          apiKey: llmConfig.apiKey,
-          model: llmConfig.model || '',
-          endpoint: llmConfig.endpoint || '',
-          systemPrompt,
-          messages: messages.slice(-10).map((m) => ({ role: m.role, content: m.content })),
-        }),
-      });
-      const data = await resp.json();
-      if (resp.ok && data.reply) {
+      let data = null;
+      let ok = false;
+
+      try {
+        const resp = await fetch('./api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            provider: llmConfig.provider || 'gemini',
+            apiKey: llmConfig.apiKey,
+            model: llmConfig.model || '',
+            endpoint: llmConfig.endpoint || '',
+            systemPrompt,
+            messages: messages.slice(-10).map((m) => ({ role: m.role, content: m.content })),
+          }),
+        });
+        if (resp.status !== 404 && resp.status !== 405) {
+          data = await resp.json();
+          ok = resp.ok;
+        }
+      } catch {
+        // Static hosting fallback below
+      }
+
+      // Direct browser fallback for static hosting (e.g., GitHub Pages)
+      if (!data) {
+        const prov = llmConfig.provider || 'gemini';
+        if (prov === 'gemini') {
+          const targetModel = llmConfig.model || 'gemini-2.0-flash';
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(llmConfig.apiKey)}`;
+          const r = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: messages.slice(-10).map((m) => ({
+                role: m.role === 'assistant' ? 'model' : 'user',
+                parts: [{ text: String(m.content || '') }],
+              })),
+            }),
+          });
+          const j = await r.json();
+          ok = r.ok;
+          data = r.ok
+            ? { reply: j?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') || '' }
+            : { error: j?.error?.message || 'Gemini API error' };
+        } else {
+          let apiUrl = 'https://api.openai.com/v1/chat/completions';
+          if (prov === 'openrouter') apiUrl = 'https://openrouter.ai/api/v1/chat/completions';
+          if (prov === 'groq') apiUrl = 'https://api.groq.com/openai/v1/chat/completions';
+          if (prov === 'custom' && llmConfig.endpoint) apiUrl = llmConfig.endpoint;
+          const r = await fetch(apiUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${llmConfig.apiKey}`,
+            },
+            body: JSON.stringify({
+              model: llmConfig.model || (prov === 'openrouter' ? 'openai/gpt-4o-mini' : prov === 'groq' ? 'llama-3.3-70b-versatile' : 'gpt-4o-mini'),
+              messages: [{ role: 'system', content: systemPrompt }, ...messages.slice(-10).map((m) => ({ role: m.role, content: m.content }))],
+            }),
+          });
+          const j = await r.json();
+          ok = r.ok;
+          data = r.ok ? { reply: j?.choices?.[0]?.message?.content || '' } : { error: j?.error?.message || 'LLM API error' };
+        }
+      }
+
+      if (ok && data?.reply) {
         return {
           role: 'assistant',
           content: data.reply,
@@ -343,9 +398,8 @@ ${liveSummary}`;
           followups: ['Give me a concrete checklist', 'Quiz me on this', 'Find a matching live hackathon'],
         };
       }
-      // Graceful fallback to built-in mentor with notice
       const fallback = generateLocalReply(latestUser, lang, liveHackathons);
-      fallback.content = `⚠️ *Live LLM note: ${data.error || 'Could not reach provider'}. Switching smoothly to built-in expert mentor:*\n\n${fallback.content}`;
+      fallback.content = `⚠️ *Live LLM note: ${data?.error || 'Could not reach provider'}. Switching smoothly to built-in expert mentor:*\n\n${fallback.content}`;
       return fallback;
     } catch (err) {
       const fallback = generateLocalReply(latestUser, lang, liveHackathons);

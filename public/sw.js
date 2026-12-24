@@ -1,16 +1,16 @@
-const CACHE_NAME = 'hackverse-v1';
+const CACHE_NAME = 'hackverse-v2';
 const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/icon.svg',
-  '/manifest.json',
-  '/js/app.js',
-  '/js/i18n.js',
-  '/js/curriculum.js',
-  '/js/agent.js',
-  '/js/hackathons.js',
-  '/js/tools.js',
+  './',
+  './index.html',
+  './styles.css',
+  './icon.svg',
+  './manifest.json',
+  './js/app.js',
+  './js/i18n.js',
+  './js/curriculum.js',
+  './js/agent.js',
+  './js/hackathons.js',
+  './js/tools.js',
 ];
 
 self.addEventListener('install', (event) => {
@@ -31,8 +31,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // Always keep API calls live/network-first
-  if (url.pathname.startsWith('/api/')) {
+  if (url.pathname.includes('/api/') || url.pathname.includes('hackathons-snapshot.json')) {
     return;
   }
   event.respondWith(

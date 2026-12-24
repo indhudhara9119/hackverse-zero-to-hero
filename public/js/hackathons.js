@@ -13,12 +13,24 @@ export const DEFAULT_FILTERS = {
 };
 
 export async function fetchLiveHackathons(forceRefresh = false) {
-  const url = forceRefresh ? '/api/hackathons?refresh=1' : '/api/hackathons';
-  const resp = await fetch(url);
-  if (!resp.ok) {
-    throw new Error(`Server returned ${resp.status}`);
+  const apiUrl = forceRefresh ? './api/hackathons?refresh=1' : './api/hackathons';
+  try {
+    const resp = await fetch(apiUrl);
+    if (resp.ok) {
+      const ct = resp.headers.get('content-type') || '';
+      if (ct.includes('application/json')) {
+        return await resp.json();
+      }
+    }
+  } catch {
+    // Fall back to static synced snapshot on static hosting (e.g. GitHub Pages)
   }
-  return resp.json();
+
+  const snapResp = await fetch(`./data/hackathons-snapshot.json?t=${Date.now()}`);
+  if (!snapResp.ok) {
+    throw new Error(`Could not load live hackathons (${snapResp.status})`);
+  }
+  return snapResp.json();
 }
 
 export function extractUniqueThemes(hackathons) {
