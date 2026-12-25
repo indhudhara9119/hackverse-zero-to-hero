@@ -61,6 +61,14 @@ export function extractUniqueThemes(hackathons) {
   return Array.from(set).sort((a, b) => a.localeCompare(b));
 }
 
+export function extractUniquePlatforms(hackathons) {
+  const set = new Set();
+  for (const h of hackathons) {
+    if (h.platform) set.add(h.platform);
+  }
+  return Array.from(set).sort((a, b) => a.localeCompare(b));
+}
+
 export function filterAndSortHackathons(hackathons, filters, savedIds = []) {
   const q = (filters.search || '').trim().toLowerCase();
   const savedSet = new Set(savedIds);

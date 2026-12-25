@@ -1,7 +1,7 @@
 {
   "name": "HackVerse 0→Hero — Hackathon Agent",
   "short_name": "HackVerse",
-  "description": "Multilingual 0-to-Hero Hackathon Academy, Interactive AI Mentor, Builder Toolkit, and Live Filterable Hackathon Updates Hub.",
+  "description": "Zero-to-Hero Hackathon Academy, Interactive AI Mentor, Builder Toolkit, and Live Filterable Hackathon Updates Hub.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#070b14",

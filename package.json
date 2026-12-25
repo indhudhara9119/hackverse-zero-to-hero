@@ -1,7 +1,7 @@
 {
   "name": "hackverse-zero-to-hero-agent",
   "version": "1.0.0",
-  "description": "Multilingual 0-to-Hero Hackathon Academy, Interactive AI Mentor Agent, Toolkit, and Live Filterable Hackathon Updates Hub",
+  "description": "Zero-to-Hero Hackathon Academy, Interactive AI Mentor Agent, Toolkit, and Live Filterable Hackathon Updates Hub",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

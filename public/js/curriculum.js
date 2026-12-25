@@ -17,12 +17,6 @@ export const MODULES = [
     duration: '8 min',
     title: 'What is a Hackathon? (Absolute Zero)',
     summary: 'No coding experience? No problem. Learn what actually happens at a hackathon, common myths busted, and how beginners win.',
-    summaryLocal: {
-      hi: 'कोडिंग नहीं आती? कोई बात नहीं! जानें हैकथॉन में असल में क्या होता है, बड़े मिथक और शुरुआत करने वाले कैसे जीतते हैं।',
-      te: 'కోడింగ్ అనుభవం లేదా? పర్వాలేదు! హ్యాకథాన్‌లో అసలు ఏమి జరుగుతుందో, బిగినర్స్ ఎలా గెలుస్తారో సున్నా నుండి నేర్చుకోండి.',
-      ta: 'கோடிங் அனுபவம் இல்லையா? கவலைப்பட வேண்டாம்! ஹேக்கத்தானில் உண்மையில் என்ன நடக்கும் என்பதை பூஜ்ஜியத்திலிருந்து கற்றுக்கொள்ளுங்கள்.',
-      bn: 'কোডিং অভিজ্ঞতা নেই? সমস্যা নেই! হ্যাকাথনে আসলে কী হয় এবং নতুনরা কীভাবে জেতে তা শিখুন।',
-    },
     objectives: [
       'Understand the word "hackathon" = "hack" (creative building) + "marathon" (short sprint, usually 24–72 hours).',
       'Bust the #1 myth: "hackathons are NOT about hacking into systems or being a genius coder."',
@@ -72,9 +66,6 @@ DM me if you'd like to team up! 🚀`,
     duration: '10 min',
     title: 'Choosing the Right Hackathon & Reading Rules',
     summary: 'Master Devpost, MLH, Unstop, Devfolio, and DoraHacks — and learn how to decode eligibility, tracks, and judging rubrics.',
-    summaryLocal: {
-      hi: 'Devpost, MLH, Unstop, Devfolio और DoraHacks को समझें और नियम व जजिंग क्राइटेरिया पढ़ना सीखें।',
-    },
     objectives: [
       'Know which platform matches your goal: Devpost (largest global public ecosystem), MLH (students & beginners), Unstop (India/early career), Devfolio (Web3 & community), DoraHacks (Web3/AI grants).',
       'Always read the **Rules** and **Judging Criteria** tabs BEFORE writing a single line of code.',
@@ -131,9 +122,6 @@ Target Sponsor Track(s): _______________________`,
     duration: '12 min',
     title: 'Zero-Friction Developer & Account Setup',
     summary: 'Prepare your laptop, browser, accounts, and free hosting BEFORE the clock starts so you never waste 6 hours installing tools.',
-    summaryLocal: {
-      hi: 'हैकथॉन शुरू होने से पहले अपना लैपटॉप, GitHub, VS Code, और फ्री होस्टिंग तैयार रखें ताकि समय बर्बाद न हो।',
-    },
     objectives: [
       'Install your core toolkit: VS Code (or Cursor/OpenCode), Git, Node.js LTS, Python 3.x, and Postman/Thunder Client.',
       'Set up free accounts ahead of time: GitHub, Vercel/Netlify/Render/Railway, Supabase/Firebase, Figma, Loom/OBS, and YouTube (for unlisted demo videos).',
@@ -193,9 +181,6 @@ __pycache__/
     duration: '10 min',
     title: 'Team Formation & High-Performance Roles',
     summary: 'Solo vs. Team? Learn the Hacker-Hipster-Hustler formula and how to divide work so nobody blocks anyone else.',
-    summaryLocal: {
-      hi: 'अकेले खेलें या टीम बनाएं? जानें जीतने वाली टीम में कौन-से रोल होते हैं और काम कैसे बाँटें।',
-    },
     objectives: [
       'Understand the **Golden Trio** of winning hackathon teams: **Hacker** (frontend/backend/AI builder), **Hipster** (UI/UX designer & product flow), **Hustler** (problem research, pitch deck, demo video, Devpost writeup).',
       'Balance team size: 3–4 people is the sweet spot (enough hands to parallelize, small enough to communicate fast).',
@@ -249,9 +234,6 @@ Primary Channel: Discord / WhatsApp / Slack`,
     duration: '12 min',
     title: 'Finding a Winning Problem & Idea Validation',
     summary: 'Stop building generic "AI chatbot #948." Learn how repeat winners uncover sharp, memorable, judge-stopping ideas.',
-    summaryLocal: {
-      hi: 'सामान्य AI चैटबॉट की जगह ऐसा यूनिक और असरदार आइडिया कैसे ढूँढें जो जज को तुरंत पसंद आए।',
-    },
     objectives: [
       'Start from a **painful, specific problem** — never from "let’s just slap AI onto something."',
       'Apply the **3-Filter Winning Idea Test**: (1) Can a judge understand it in 10 seconds? (2) Can we show a dramatic "before vs. after" in a 60-second demo? (3) Can we actually build the core flow in 12 hours?',
@@ -302,9 +284,6 @@ TOTAL: ___ / 20  (Aim for 16+ before locking!)`,
     duration: '10 min',
     title: 'MVP Scoping & The Golden 24h / 48h Timeline',
     summary: 'Win the clock! Cut 70% of features ruthlessly so your ONE core "good path" works flawlessly on stage.',
-    summaryLocal: {
-      hi: 'समय जीतना सीखें! 70% एक्स्ट्रा फीचर हटाएं और 24/48 घंटे का परफेक्ट टाइमलाइन बनाएं।',
-    },
     objectives: [
       'Separate **P0 (Must-have for the 90-second demo)** from **P1 (Nice polish)** and **P2 (Cut it! Mention as "Future Roadmap" on your last slide)**.',
       'Follow the **Golden 24-Hour Split**: 2h Ideation & Setup → 14h Core Build → 3h Integration & Deploy → 3h Polish, Video & Slides → 2h Buffer & Submit.',
@@ -354,9 +333,6 @@ Hours 22–24 : Final sanity check on incognito browser + rehearsed 3-min pitch`
     duration: '14 min',
     title: 'Battle-Tested Tech Stacks, Free APIs & Cloud Credits',
     summary: 'Pick fast, reliable, zero-setup tools for Web, AI/LLM, Mobile, Web3, Hardware, and No-Code builds.',
-    summaryLocal: {
-      hi: 'Web, AI, Mobile, Web3 और No-Code के लिए सबसे तेज़ और फ्री टेक स्टैक व API चुनें।',
-    },
     objectives: [
       'Choose speed-to-demo over "resume-driven complexity" (monolith > microservices at a hackathon!).',
       'Know the top free tiers: Vercel / Netlify (frontend), Render / Railway / Fly.io (backend), Supabase / Firebase / MongoDB Atlas (DB + Auth + Realtime).',
@@ -408,9 +384,6 @@ Voice AI        | Web Speech / Live | Twilio / ElevenLabs + LLM | Railway / Rend
     duration: '12 min',
     title: 'AI-Assisted Prototyping & Agentic Workflows',
     summary: 'Build 5× faster using modern AI coding assistants, structured prompting, RAG, and human-in-the-loop verification.',
-    summaryLocal: {
-      hi: 'AI कोडिंग एजेंट और सही प्रॉम्प्टिंग से 5 गुना तेज़ी से प्रोजेक्ट बनाना सीखें।',
-    },
     objectives: [
       'Write crisp, structured **Spec Prompts** instead of vague one-liners ("build me an app").',
       'Disclose AI tool usage honestly if the hackathon rules require it (always check!).',
@@ -460,9 +433,6 @@ Keep code modular, handle API errors gracefully, and never hardcode fake secrets
     duration: '9 min',
     title: 'Git Workflow & Zero-Conflict Teamwork',
     summary: 'Collaborate cleanly without terrifying merge conflicts deleting half your app at 3 AM.',
-    summaryLocal: {
-      hi: 'रात 3 बजे merge conflict से बचने के लिए आसान और सेफ Git वर्कफ़्लो सीखें।',
-    },
     objectives: [
       'Use simple feature branches: `feat/ui-home`, `feat/api-ai`, `feat/pitch-readme` — merge into `main` every 2–3 hours.',
       'Split folders cleanly so two people rarely edit the exact same file at the same time.',
@@ -535,9 +505,6 @@ npm install && npm start
     duration: '11 min',
     title: 'Deployment, Demo Video & Flawless Submission',
     summary: 'A working URL + crisp 2-minute video + clear writeup turns a good project into a finalist.',
-    summaryLocal: {
-      hi: 'लाइव URL, 2-मिनट का बेहतरीन डेमो वीडियो और परफेक्ट सबमिशन फॉर्म तैयार करना सीखें।',
-    },
     objectives: [
       'Test your deployed app in an **Incognito / Private browser window** AND on mobile before submitting.',
       'Record a punchy **90–120 second demo video** (strictly under the event limit!) — judges often watch at 1.5x speed and skip slow intros.',
@@ -585,9 +552,6 @@ npm install && npm start
     duration: '10 min',
     title: 'Inside the Judging Table: How Scores Work',
     summary: 'Think like a tired judge who has to review 40 projects in 2 hours. Learn what actually moves projects to the top.',
-    summaryLocal: {
-      hi: 'जजों के दिमाग से सोचें! जानें 40 प्रोजेक्ट्स में से टॉप 10 कैसे चुने जाते हैं और हर स्कोर क्राइटेरिया।',
-    },
     objectives: [
       'Master the **4 Universal Pillars of Judging**: (1) **Problem Fit & Impact**, (2) **Innovation / Originality**, (3) **Technical Execution & Feasibility**, (4) **UX / Design & Demo Clarity**.',
       'Understand **Judge Fatigue**: Make your first sentence, thumbnail, and 15-second demo crystal clear and visually unforgettable.',
@@ -636,9 +600,6 @@ Example:
     duration: '12 min',
     title: 'Winning the 3-Minute Pitch & Handling Q&A',
     summary: 'Master the exact 7-slide winning deck structure, live demo choreography, vocal pacing, and tough judge questions.',
-    summaryLocal: {
-      hi: '3-मिनट की जीतने वाली पिच, 7-स्लाइड डेक स्ट्रक्चर और जजों के मुश्किल सवालों के जवाब देने की कला।',
-    },
     objectives: [
       'Structure your **3-Minute Winning Pitch** using the **7-Slide Arc**: Title → Problem → Why Now → Live Demo → Tech/Secret Sauce → Impact/Validation → Future & Team.',
       'Rehearse **aloud with a stopwatch at least 4 times** (finish at 2:45 to leave a safety buffer!).',
@@ -687,9 +648,6 @@ Slide 7 (10s): WHAT'S NEXT & TEAM — Bold roadmap + close with confidence!`,
     duration: '12 min',
     title: 'Advanced Strategies: Sponsor Tracks & Multi-Prize Stacking',
     summary: 'How repeat hackathon winners strategically stack sponsor bounties, target niche tracks, and win cash consistently.',
-    summaryLocal: {
-      hi: 'लगातार हैकथॉन जीतने वालों के एडवांस सीक्रेट: स्पॉन्सर ट्रैक स्टैकिंग, नीच कैटेगरी और प्राइज रणनीति।',
-    },
     objectives: [
       'Master **Sponsor Track Stacking**: Build ONE cohesive product that genuinely solves a real problem while cleanly integrating 1–2 sponsor APIs so you qualify for BOTH the Grand Prize AND Best Use of [Sponsor] bounties!',
       'Find **High-ROI Niche Tracks**: Hardware/IoT, Voice AI, AR/VR, Accessibility, Databases, and Documentation awards often have 10× fewer submissions than "General Web/AI."',
@@ -697,7 +655,7 @@ Slide 7 (10s): WHAT'S NEXT & TEAM — Bold roadmap + close with confidence!`,
     ],
     deepDive: [
       '**Clean Sponsor Integration vs. Duct Tape**: Only integrate a sponsor tool if it genuinely powers your core user flow — never randomly bolt on 5 unrelated SDKs (judges penalize "prize-farming").',
-      '**Winning "Best Design" or "Most Impactful"**: Even if another team has deeper ML research, crisp typography, micro-interactions, real accessibility (high contrast, keyboard nav, screen reader labels, multilingual support!), and an emotional story routinely sweep design/impact awards.',
+      '**Winning "Best Design" or "Most Impactful"**: Even if another team has deeper ML research, crisp typography, micro-interactions, real accessibility (high contrast, keyboard nav, screen reader labels), and an emotional story routinely sweep design/impact awards.',
       '**Prize Payout Reality (Advanced!)**: Learn how Devpost/DoraHacks/MLH verify winners — KYC, tax forms (**W-9** for US residents, **W-8BEN** for international winners), payout windows (often 30–60 days!), and bank/Wise/PayPal setup. Always keep team prize split agreements written down *before* winning!',
     ],
     dos: [
@@ -742,9 +700,6 @@ Equal split (100% / team size)? [ ] Yes  [ ] Custom: ___________`,
     duration: '10 min',
     title: 'After the Hackathon: Turning Demos into Careers & Startups',
     summary: 'Most teams abandon their project Sunday night. Turn yours into LinkedIn/X traction, internships, grants, or a real product.',
-    summaryLocal: {
-      hi: 'हैकथॉन के बाद अपने प्रोजेक्ट को लिंक्डइन पोर्टफोलियो, इंटर्नशिप, ग्रांट या असली स्टार्टअप में बदलें।',
-    },
     objectives: [
       'Publish a compelling **Post-Hackathon Build Story** on LinkedIn, X/Twitter, Dev.to, or Medium within 48 hours (tag the organizers & sponsors — they LOVE amplifying hackers!).',
       'Upgrade your repo for recruiters: clean code, architecture diagram, GIF demo in README, and metrics on your resume.',

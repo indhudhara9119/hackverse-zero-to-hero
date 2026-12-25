@@ -113,7 +113,7 @@ async function getHackathons(forceRefresh = false) {
       liveItems = live.items;
       devpostStatus = 'live';
     } else {
-      lastError = 'Devpost returned no live items; using curated verified listings.';
+      lastError = 'Devpost returned no live items; using curated listings.';
     }
   } catch (err) {
     lastError = err.message;

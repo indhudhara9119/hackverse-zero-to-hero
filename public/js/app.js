@@ -244,7 +244,7 @@ function applyTheme() {
   btn.textContent = state.theme === 'dark' ? '🌙' : '☀️';
 }
 
-function switchView(viewName) {
+function switchView(viewName, skipHash = false) {
   state.view = viewName;
   saveState();
   document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
@@ -256,6 +256,9 @@ function switchView(viewName) {
   document.getElementById('sidebar').classList.remove('open');
   document.getElementById('fabMentor').classList.toggle('hidden', viewName === 'mentor');
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!skipHash) {
+    window.location.hash = viewName;
+  }
   renderCurrentView();
 }
 
@@ -636,7 +639,7 @@ function renderHackathons() {
   const activeCount = countActiveFilters(f);
 
   const metaLine = liveData.meta
-    ? `Showing ${filtered.length} of ${liveData.hackathons.length} events • Devpost: ${liveData.meta.sources?.devpost === 'live' ? `LIVE (${liveData.meta.sources.devpostCount})` : 'Fallback'} + Curated MLH/Unstop/Devfolio/DoraHacks (${liveData.meta.sources?.curatedCount || 0})`
+    ? `Showing ${filtered.length} of ${liveData.hackathons.length} events • Devpost: ${liveData.meta.sources?.devpost === 'live' ? `LIVE (${liveData.meta.sources.devpostCount})` : 'Fallback'} + Curated MLH/Unstop/Devfolio/DoraHacks (${liveData.meta.sources?.curatedCount || 0}) • Last updated: ${new Date(liveData.meta.updatedAt).toLocaleString()}`
     : `Loading live updates…`;
 
   el.innerHTML = `
@@ -1346,6 +1349,36 @@ function renderToolkit() {
         </div>
       </div>`;
   }
+  } else if (tab === 'readme') {
+    const projectName = state.drafts?.ideaName || 'My Hackathon Project';
+    const problem = state.drafts?.ideaProblem || 'Problem: Beginners struggle to find winning hackathon ideas';
+    const solution = state.drafts?.ideaSolution || 'Solution: Step-by-step guide with AI mentor support';
+    const techStack = state.drafts?.ideaTechStack || 'HTML/CSS/JS, Supabase, Vercel';
+    const howToRun = state.drafts?.ideaHowToRun || '1. Clone repo\n2. Run npm install\n3. Run npm start\n4. Start hacking!';
+    bodyHtml = `
+      <div class='card'>
+        <h3 class='card-title'>📄 README Generator</h3>
+        <p style='color:var(--text-muted);font-size:13px;margin:0 0 16px'>Generate a polished README for your hackathon project</p>
+        <div style='margin-bottom:16px'>
+          <label style='font-size:12px;font-weight:600;display:block;margin-bottom:4px'>Project Name</label>
+          <input class='form-input' id='rdmProjectName' style='width:100%;margin:4px 0 12px;padding:8px;border-radius:6px;border:1px solid var(--border)' />
+          <label style='font-size:12px;font-weight:600;display:block;margin-bottom:4px'>Problem</label>
+          <input class='form-input' id='rdmProblem' style='width:100%;margin:4px 0 12px;padding:8px;border-radius:6px;border:1px solid var(--border)' />
+          <label style='font-size:12px;font-weight:600;display:block;margin-bottom:4px'>Solution</label>
+          <input class='form-input' id='rdmSolution' style='width:100%;margin:4px 0 12px;padding:8px;border-radius:6px;border:1px solid var(--border)' />
+          <label style='font-size:12px;font-weight:600;display:block;margin-bottom:4px'>Tech Stack</label>
+          <input class='form-input' id='rdmTechStack' style='width:100%;margin:4px 0 12px;padding:8px;border-radius:6px;border:1px solid var(--border)' />
+          <label style='font-size:12px;font-weight:600;display:block;margin-bottom:4px'>How to Run</label>
+          <textarea class='form-textarea' id='rdmHowToRun' rows='3' style='width:100%;margin:4px 0 12px;padding:8px;border-radius:6px;border:1px solid var(--border)'>...</textarea>
+        </div>
+        <div style='text-align:center;margin:20px 0'>
+          <button class='btn-primary-sm' id='copyReadmeBtn'>✨ Copy Generated README</button>
+        </div>
+        <div id='readmePreview' style='margin-top:20px;padding:16px;border-radius:12px;background:var(--bg-soft);min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:13px'>
+          Generated README will appear here
+        </div>
+      </div>`
+  }
 
   el.innerHTML = `
     <div class="page-header">
@@ -1360,6 +1393,7 @@ function renderToolkit() {
       <button class="chip ${tab === 'pitch' ? 'active' : ''}" data-ttab="pitch">🎤 Pitch Timer & Script</button>
       <button class="chip ${tab === 'checklist' ? 'active' : ''}" data-ttab="checklist">✅ Submission Checklist</button>
       <button class="chip ${tab === 'stacks' ? 'active' : ''}" data-ttab="stacks">🧱 Tech Stacks & APIs</button>
+      <button class="chip ${tab === 'readme' ? 'active' : ''}" data-ttab="readme">📄 README Generator</button>
     </div>
     ${bodyHtml}
   `;
@@ -1804,6 +1838,17 @@ function init() {
   }
 
   switchView(state.view || 'home');
+  // Hash link support: initialize from hash and listen for changes
+  const hash = window.location.hash.slice(1) || 'home';
+  state.view = hash;
+  saveState();
+  switchView(hash, true); // skipHash because we're setting state from hash
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash.slice(1) || 'home';
+    state.view = hash;
+    saveState();
+    switchView(hash);
+  });
   if (!state.onboarded) {
     openOnboardingModal();
   }
