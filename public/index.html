@@ -86,12 +86,6 @@
           <span data-i18n="navPermissions">Access & Settings</span>
         </button>
       </nav>
-
-      <div class="sidebar-footer">
-        <div class="lang-mini-label" data-i18n="chooseLanguage">Choose Language</div>
-        <select id="sidebarLangSelect" class="lang-select" aria-label="Language"></select>
-        <button class="btn-ghost-sm" id="openOnboardingBtn" data-i18n="resetLanguageBtn">🌐 Language Guide</button>
-      </div>
     </aside>
 
     <!-- Main Area -->
@@ -112,7 +106,6 @@
           </div>
         </div>
         <div class="topbar-right">
-          <select id="topbarLangSelect" class="lang-select compact" aria-label="Select Language"></select>
           <button class="pill-btn perm-pill" id="permPillBtn" title="Permissions & Browser Access">
             <span class="dot" id="permDot"></span>
             <span data-i18n="permissionsPill">Access</span>
@@ -150,21 +143,6 @@
     <span>🤖</span>
     <span class="fab-label" data-i18n="askMentorBtn">Ask Agent</span>
   </button>
-
-  <!-- Language Onboarding Modal (shown on first visit) -->
-  <div class="modal-backdrop hidden" id="onboardingModal" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle">
-    <div class="modal-card onboarding-card">
-      <div class="onboarding-hero">
-        <div class="brand-logo lg">⚡</div>
-        <h2 id="onboardingTitle">Welcome to HackVerse 0→Hero</h2>
-        <p id="onboardingSubtitle">Choose your preferred language to learn everything about hackathons from absolute zero to winning advanced events.</p>
-      </div>
-      <div class="lang-grid" id="onboardingLangGrid"></div>
-      <div class="modal-actions">
-        <button class="btn-primary" id="confirmOnboardingBtn">Start Learning 🚀</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>

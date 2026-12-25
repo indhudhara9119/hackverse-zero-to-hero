@@ -209,35 +209,6 @@ function updateSidebarStats() {
   }
 }
 
-function populateLanguageSelects() {
-  const optionsHtml = LANGUAGES.map(
-    (l) => `<option value="${l.code}">${l.flag} ${l.native} (${l.name})</option>`
-  ).join('');
-  const s1 = document.getElementById('sidebarLangSelect');
-  const s2 = document.getElementById('topbarLangSelect');
-  s1.innerHTML = optionsHtml;
-  s2.innerHTML = optionsHtml;
-  s1.value = state.lang;
-  s2.value = state.lang;
-}
-
-function setLanguage(langCode, announce = true) {
-  if (!LANGUAGES.some((l) => l.code === langCode)) return;
-  state.lang = langCode;
-  if (state.messages.length <= 1) {
-    state.messages = [getWelcomeMessage(langCode)];
-  }
-  saveState();
-  applyLanguageToDOM(langCode);
-  document.getElementById('sidebarLangSelect').value = langCode;
-  document.getElementById('topbarLangSelect').value = langCode;
-  renderAllViews();
-  if (announce) {
-    const info = getLangInfo(langCode);
-    showToast(`${info.flag} Language switched to ${info.native}`, 'success');
-  }
-}
-
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
   const btn = document.getElementById('themeToggleBtn');
@@ -333,8 +304,8 @@ function renderHome() {
         <div class="stat-label">${esc(t(state.lang, 'statLive'))}</div>
       </div>
       <div class="stat-card">
-        <div class="stat-val">${LANGUAGES.length}</div>
-        <div class="stat-label">${esc(t(state.lang, 'statLangs'))}</div>
+        <div class="stat-val">${state.savedHackathons.length}</div>
+        <div class="stat-label">${esc(t(state.lang, 'statSaved'))}</div>
       </div>
       <div class="stat-card">
         <div class="stat-val">${pct}%</div>
@@ -364,7 +335,7 @@ function renderHome() {
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">${esc(t(state.lang, 'quickActions'))}</h3>
-          <span class="badge badge-accent">${esc(getLangInfo(state.lang).flag)} ${esc(getLangInfo(state.lang).native)}</span>
+          <span class="badge badge-accent">${esc(getLangInfo(state.lang).native)}</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:9px">
           <button class="mentor-mode-btn" data-prompt="Explain hackathons from zero">🌱 Teach Me From Zero</button>
@@ -492,7 +463,7 @@ function renderAcademy() {
         ${
           localIntro
             ? `<div style="padding:12px 15px;border-radius:12px;background:var(--primary-soft);border:1px solid rgba(99,102,241,0.3);margin-bottom:14px;font-size:14px">
-                <strong>${esc(getLangInfo(state.lang).flag)} ${esc(getLangInfo(state.lang).native)}:</strong> ${esc(localIntro)}
+                <strong>${esc(getLangInfo(state.lang).native)}:</strong> ${esc(localIntro)}
                </div>`
             : ''
         }
@@ -986,7 +957,7 @@ function renderMentor() {
             <span style="font-size:22px">🤖</span>
             <div>
               <div style="font-weight:700;font-size:14.5px">HackVerse 0→Hero Mentor</div>
-              <div style="font-size:12px;color:var(--text-muted)">Speaking ${esc(langInfo.flag)} ${esc(langInfo.native)} (${esc(langInfo.name)})</div>
+              <div style="font-size:12px;color:var(--text-muted)">Speaking ${esc(langInfo.native)}</div>
             </div>
           </div>
           <span class="badge badge-accent">${state.messages.length} msgs</span>
@@ -1348,36 +1319,36 @@ function renderToolkit() {
           ).join('')}
         </div>
       </div>`;
-  }
   } else if (tab === 'readme') {
-    const projectName = state.drafts?.ideaName || 'My Hackathon Project';
-    const problem = state.drafts?.ideaProblem || 'Problem: Beginners struggle to find winning hackathon ideas';
-    const solution = state.drafts?.ideaSolution || 'Solution: Step-by-step guide with AI mentor support';
-    const techStack = state.drafts?.ideaTechStack || 'HTML/CSS/JS, Supabase, Vercel';
-    const howToRun = state.drafts?.ideaHowToRun || '1. Clone repo\n2. Run npm install\n3. Run npm start\n4. Start hacking!';
+    const projectName = state.drafts?.rdmProjectName || state.drafts?.ideaName || '';
+    const problem = state.drafts?.rdmProblem || '';
+    const solution = state.drafts?.rdmSolution || '';
+    const techStack = state.drafts?.rdmTechStack || 'HTML/CSS/JS, Supabase, Vercel';
+    const howToRun = state.drafts?.rdmHowToRun || '1. Clone repo\n2. Run npm install\n3. Run npm start';
     bodyHtml = `
-      <div class='card'>
-        <h3 class='card-title'>📄 README Generator</h3>
-        <p style='color:var(--text-muted);font-size:13px;margin:0 0 16px'>Generate a polished README for your hackathon project</p>
-        <div style='margin-bottom:16px'>
-          <label style='font-size:12px;font-weight:600;display:block;margin-bottom:4px'>Project Name</label>
-          <input class='form-input' id='rdmProjectName' style='width:100%;margin:4px 0 12px;padding:8px;border-radius:6px;border:1px solid var(--border)' />
-          <label style='font-size:12px;font-weight:600;display:block;margin-bottom:4px'>Problem</label>
-          <input class='form-input' id='rdmProblem' style='width:100%;margin:4px 0 12px;padding:8px;border-radius:6px;border:1px solid var(--border)' />
-          <label style='font-size:12px;font-weight:600;display:block;margin-bottom:4px'>Solution</label>
-          <input class='form-input' id='rdmSolution' style='width:100%;margin:4px 0 12px;padding:8px;border-radius:6px;border:1px solid var(--border)' />
-          <label style='font-size:12px;font-weight:600;display:block;margin-bottom:4px'>Tech Stack</label>
-          <input class='form-input' id='rdmTechStack' style='width:100%;margin:4px 0 12px;padding:8px;border-radius:6px;border:1px solid var(--border)' />
-          <label style='font-size:12px;font-weight:600;display:block;margin-bottom:4px'>How to Run</label>
-          <textarea class='form-textarea' id='rdmHowToRun' rows='3' style='width:100%;margin:4px 0 12px;padding:8px;border-radius:6px;border:1px solid var(--border)'>...</textarea>
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:6px">📄 README Generator</h3>
+        <p style="color:var(--text-muted);font-size:13px;margin:0 0 16px">Generate a polished Markdown README for your hackathon project.</p>
+        <div class="grid-2">
+          <div>
+            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Project Name</label>
+            <input class="form-input" id="rdmProjectName" value="${esc(projectName)}" placeholder="e.g., HackVerse" style="margin:4px 0 12px" />
+            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Problem</label>
+            <input class="form-input" id="rdmProblem" value="${esc(problem)}" placeholder="What painful problem are you solving?" style="margin:4px 0 12px" />
+            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Solution</label>
+            <input class="form-input" id="rdmSolution" value="${esc(solution)}" placeholder="How does your project solve it?" style="margin:4px 0 12px" />
+            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Tech Stack</label>
+            <input class="form-input" id="rdmTechStack" value="${esc(techStack)}" placeholder="React, Node.js, Gemini API, Vercel" style="margin:4px 0 12px" />
+            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">How to Run</label>
+            <textarea class="form-textarea" id="rdmHowToRun" rows="3" style="margin:4px 0 12px">${esc(howToRun)}</textarea>
+            <button class="btn-primary-sm" id="copyReadmeBtn">📋 Copy Generated README</button>
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Live Markdown Preview</label>
+            <pre class="template-box" id="readmePreview" style="margin-top:4px;min-height:280px"></pre>
+          </div>
         </div>
-        <div style='text-align:center;margin:20px 0'>
-          <button class='btn-primary-sm' id='copyReadmeBtn'>✨ Copy Generated README</button>
-        </div>
-        <div id='readmePreview' style='margin-top:20px;padding:16px;border-radius:12px;background:var(--bg-soft);min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:13px'>
-          Generated README will appear here
-        </div>
-      </div>`
+      </div>`;
   }
 
   el.innerHTML = `
@@ -1532,6 +1503,32 @@ function renderToolkit() {
     saveState();
     copyText(script, 'Pitch script generated & copied!');
   });
+  // README Generator live preview & copy
+  const buildReadme = () => {
+    const name = el.querySelector('#rdmProjectName')?.value.trim() || 'My Hackathon Project';
+    const prob = el.querySelector('#rdmProblem')?.value.trim() || 'Describe the problem you are solving.';
+    const sol = el.querySelector('#rdmSolution')?.value.trim() || 'Describe your solution and magic demo moment.';
+    const stack = el.querySelector('#rdmTechStack')?.value.trim() || 'HTML/CSS/JS, Supabase, Vercel';
+    const run = el.querySelector('#rdmHowToRun')?.value.trim() || '1. Clone repo\n2. Run npm install\n3. Run npm start';
+    return `# ${name}\n\n## Problem\n${prob}\n\n## Solution\n${sol}\n\n## Tech Stack\n${stack}\n\n## How to Run\n${run}\n\n## Demo\n- Live URL: _add link_\n- Video: _add link_\n`;
+  };
+  const rdmPreview = el.querySelector('#readmePreview');
+  if (rdmPreview) {
+    const syncReadme = () => {
+      rdmPreview.textContent = buildReadme();
+    };
+    el.querySelectorAll('#rdmProjectName,#rdmProblem,#rdmSolution,#rdmTechStack,#rdmHowToRun').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        state.drafts[inp.id] = inp.value;
+        saveState();
+        syncReadme();
+      });
+    });
+    syncReadme();
+    el.querySelector('#copyReadmeBtn')?.addEventListener('click', () =>
+      copyText(buildReadme(), 'README.md copied to clipboard!')
+    );
+  }
 }
 
 /* ================= PERMISSIONS & SETTINGS VIEW ================= */
@@ -1601,7 +1598,7 @@ function renderPermissions() {
       <div class="perm-card">
         <div class="perm-info">
           <h4>💾 Local Storage Persistence</h4>
-          <p>Saves your chosen language, completed modules (${state.completedModules.length}), saved hackathons (${state.savedHackathons.length}), checklist, and mentor chat privately on your device.</p>
+          <p>Saves your completed modules (${state.completedModules.length}), saved hackathons (${state.savedHackathons.length}), checklist, and mentor chat privately on your device.</p>
         </div>
         <button class="btn-danger-sm" id="resetProgressBtn">Reset Local Data</button>
       </div>
@@ -1614,8 +1611,8 @@ function renderPermissions() {
     <div class="card">
       <div class="card-header">
         <div>
-          <h3 class="card-title">✨ Optional: Connect Live AI LLM (Full Native Fluency in All Languages)</h3>
-          <p style="margin:4px 0 0;color:var(--text-muted);font-size:13px">HackVerse includes a smart built-in mentor out of the box. Connect your own Gemini, OpenAI, Groq, OpenRouter, or custom endpoint key for unlimited free-form live AI replies in any language.</p>
+          <h3 class="card-title">✨ Optional: Connect Live AI LLM</h3>
+          <p style="margin:4px 0 0;color:var(--text-muted);font-size:13px">HackVerse includes a smart built-in mentor out of the box. Connect your own Gemini, OpenAI, Groq, OpenRouter, or custom endpoint key for unlimited free-form live AI replies.</p>
         </div>
         <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;cursor:pointer">
           <input type="checkbox" id="llmEnabledChk" ${state.llmConfig.enabled ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--primary)" />
@@ -1723,42 +1720,6 @@ function renderPermissions() {
   });
 }
 
-/* ================= ONBOARDING MODAL ================= */
-function openOnboardingModal() {
-  const modal = document.getElementById('onboardingModal');
-  const grid = document.getElementById('onboardingLangGrid');
-  let picked = state.lang;
-
-  const paintGrid = () => {
-    grid.innerHTML = LANGUAGES.map(
-      (l) => `
-      <button class="lang-tile ${picked === l.code ? 'selected' : ''}" data-pick-lang="${l.code}">
-        <div style="font-size:22px;margin-bottom:4px">${l.flag}</div>
-        <div class="lang-native">${esc(l.native)}</div>
-        <div class="lang-eng">${esc(l.name)}</div>
-      </button>`
-    ).join('');
-    document.getElementById('onboardingTitle').textContent = t(picked, 'welcomeTitle');
-    document.getElementById('onboardingSubtitle').textContent = t(picked, 'welcomeSubtitle');
-    document.getElementById('confirmOnboardingBtn').textContent = t(picked, 'startLearning');
-    grid.querySelectorAll('[data-pick-lang]').forEach((b) =>
-      b.addEventListener('click', () => {
-        picked = b.dataset.pickLang;
-        paintGrid();
-      })
-    );
-  };
-
-  paintGrid();
-  modal.classList.remove('hidden');
-
-  document.getElementById('confirmOnboardingBtn').onclick = () => {
-    state.onboarded = true;
-    modal.classList.add('hidden');
-    setLanguage(picked, true);
-  };
-}
-
 /* ================= DATA LOADING ================= */
 async function loadHackathonsFromServer(force = false) {
   liveData.loading = true;
@@ -1782,11 +1743,12 @@ async function loadHackathonsFromServer(force = false) {
 }
 
 /* ================= INIT ================= */
+const VALID_VIEWS = new Set(['home', 'academy', 'hackathons', 'mentor', 'toolkit', 'permissions']);
+
 function init() {
   try {
     applyTheme();
-    populateLanguageSelects();
-    applyLanguageToDOM(state.lang);
+    applyLanguageToDOM('en');
 
     // Navigation buttons
     document.querySelectorAll('.nav-item').forEach((btn) =>
@@ -1803,9 +1765,6 @@ function init() {
       saveState();
       applyTheme();
     });
-    document.getElementById('sidebarLangSelect')?.addEventListener('change', (e) => setLanguage(e.target.value));
-    document.getElementById('topbarLangSelect')?.addEventListener('change', (e) => setLanguage(e.target.value));
-    document.getElementById('openOnboardingBtn')?.addEventListener('click', openOnboardingModal);
     document.getElementById('permPillBtn')?.addEventListener('click', () => switchView('permissions'));
     document.getElementById('quickAskBtn')?.addEventListener('click', () => switchView('mentor'));
     document.getElementById('fabMentor')?.addEventListener('click', () => switchView('mentor'));
@@ -1835,24 +1794,25 @@ function init() {
     });
 
     if (!state.messages.length) {
-      state.messages = [getWelcomeMessage(state.lang)];
+      state.messages = [getWelcomeMessage('en')];
     }
 
-    switchView(state.view || 'home');
-    // Hash link support: initialize from hash and listen for changes
-    const hash = window.location.hash.slice(1) || 'home';
-    state.view = hash;
-    saveState();
-    switchView(hash, true); // skipHash because we're setting state from hash
+    // Hash link support: initialize from hash (if valid) and listen for changes
+    const initialHash = window.location.hash.slice(1);
+    const initialView = VALID_VIEWS.has(initialHash)
+      ? initialHash
+      : VALID_VIEWS.has(state.view)
+        ? state.view
+        : 'home';
+    switchView(initialView, !VALID_VIEWS.has(initialHash));
+
     window.addEventListener('hashchange', () => {
-      const hash = window.location.hash.slice(1) || 'home';
-      state.view = hash;
-      saveState();
-      switchView(hash);
+      const next = window.location.hash.slice(1);
+      if (VALID_VIEWS.has(next)) {
+        switchView(next, true);
+      }
     });
-    if (!state.onboarded) {
-      openOnboardingModal();
-    }
+
     loadHackathonsFromServer(false);
 
     // Register Service Worker for offline/PWA desktop install support

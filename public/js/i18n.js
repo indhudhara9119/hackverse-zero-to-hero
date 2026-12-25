@@ -21,6 +21,7 @@ const BASE_EN = {
   heroBtnMentor: 'Talk to AI Mentor',
   statModules: 'Complete Modules (0→Hero)',
   statLive: 'Live & Upcoming Hackathons',
+  statSaved: 'Saved Hackathons',
   statProgress: 'Your Mastery Progress',
   academyTitle: '0 → Hero Hackathon Academy',
   academySubtitle: 'From "What is a hackathon?" to pitching on stage, stacking sponsor tracks, and winning payouts.',
