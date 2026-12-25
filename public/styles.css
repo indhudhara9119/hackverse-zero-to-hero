@@ -1494,3 +1494,27 @@ code, pre {
     display: none;
   }
 }
+
+/* Phone layout fixes */
+.grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 305px), 1fr)); }
+.filters-toggle { display: none; }
+.lesson-reader { scroll-margin-top: calc(var(--topbar-h) + 8px); }
+@media (max-width: 820px) {
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .grid-2 > *, .grid-3 > * { min-width: 0; }
+  .filters-toggle { display: inline-flex; margin-top: 10px; }
+  .filters-grid:not(.open) { display: none; }
+}
+@media (max-width: 520px) {
+  #quickAskBtn, .perm-pill span:not(.dot) { display: none; }
+}
+
+/* Long Indian-language words must wrap */
+.academy-layout > * { min-width: 0; }
+@media (max-width: 1080px) { .academy-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) {
+  .hero-banner button, .hero-banner .hero-title, .card button, .module-item { white-space: normal; overflow-wrap: anywhere; }
+}
+.lesson-nav-bar { flex-wrap: wrap; }
+.lesson-nav-bar button { max-width: 100%; white-space: normal; }
+.lang-tile { min-width: 0; overflow-wrap: anywhere; }

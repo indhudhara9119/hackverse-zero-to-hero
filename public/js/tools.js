@@ -101,7 +101,7 @@ export const FREE_APIS = [
 
 export function generateTimeline(totalHours = 24) {
   const h = Number(totalHours) || 24;
-  const pct = (p) => Math.max(1, Math.round(h * p));
+  const pct = (p) => Math.round(h * p * 2) / 2; // half-hour steps
   const marks = [
     { start: 0, end: pct(0.08), phase: 'Ideate, Read Rubric & Setup', detail: 'Pick P0 idea, read judging weights, create GitHub repo, deploy blank stub.' },
     { start: pct(0.08), end: pct(0.25), phase: 'Core Skeleton & Contracts', detail: 'Build main UI layout with mock data + first backend/AI endpoint.' },

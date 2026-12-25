@@ -8,7 +8,7 @@
       "status": "open",
       "mode": "In-Person",
       "location": "Saylani IT Training",
-      "region": "Global",
+      "region": "Other",
       "dates": "Dec 22 - 24, 2026",
       "timeLeft": "about 12 hours left",
       "daysLeft": 0,
@@ -27,7 +27,9 @@
       "url": "https://codestorm-karachi-hack-day.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/268/826/datas/medium_square.jpeg",
       "verifiedLive": true,
-      "description": "MLH invites builders to join CodeStorm Karachi - Hack Day 2026 (In-Person). Themes: IoT, Enterprise, Fintech."
+      "description": "MLH invites builders to join CodeStorm Karachi - Hack Day 2026 (In-Person). Themes: IoT, Enterprise, Fintech.",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-24"
     },
     {
       "id": "devpost-32423",
@@ -56,7 +58,9 @@
       "url": "https://learn-specs.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/224/625/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Devpost invites builders to join Learn AR with SPECS (Online). Themes: AR/VR, Machine Learning/AI, Design."
+      "description": "Devpost invites builders to join Learn AR with SPECS (Online). Themes: AR/VR, Machine Learning/AI, Design.",
+      "startDate": "2026-12-22",
+      "endDate": "2027-01-25"
     },
     {
       "id": "devpost-32340",
@@ -83,7 +87,9 @@
       "url": "https://nus-fintech-summit-2027.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/187/132/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "NUS Fintech Society invites builders to join NUS FinTech Summit 2027 (Online). Themes: Fintech."
+      "description": "NUS Fintech Society invites builders to join NUS FinTech Summit 2027 (Online). Themes: Fintech.",
+      "startDate": "2026-12-23",
+      "endDate": "2027-01-12"
     },
     {
       "id": "devpost-32435",
@@ -112,7 +118,9 @@
       "url": "https://civ-advent-mini-ctf-week.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/244/727/datas/medium_square.jpeg",
       "verifiedLive": true,
-      "description": "CiV invites builders to join CiV Advent Mini-CTF Week  (Online). Themes: Beginner Friendly, Cybersecurity, Low/No Code."
+      "description": "CiV invites builders to join CiV Advent Mini-CTF Week  (Online). Themes: Beginner Friendly, Cybersecurity, Low/No Code.",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-26"
     },
     {
       "id": "devpost-32428",
@@ -122,7 +130,7 @@
       "status": "open",
       "mode": "In-Person",
       "location": "COCIS Block A Level 4 Conference Room",
-      "region": "Global",
+      "region": "Other",
       "dates": "Dec 19 - 25, 2026",
       "timeLeft": "1 day left",
       "daysLeft": 1,
@@ -141,7 +149,9 @@
       "url": "https://christmas-build-cafe-kiro.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/228/183/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "AWS Student Builder Group – Makerere invites builders to join Christmas Build Cafe – Kiro Build Challenge (In-Person). Themes: Beginner Friendly, Machine Learning/AI, Open Ended."
+      "description": "AWS Student Builder Group – Makerere invites builders to join Christmas Build Cafe – Kiro Build Challenge (In-Person). Themes: Beginner Friendly, Machine Learning/AI, Open Ended.",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-25"
     },
     {
       "id": "devpost-32430",
@@ -170,7 +180,9 @@
       "url": "https://aqxanalyticsfive.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/234/042/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Devpost invites builders to join AQX Sports Analytics Data Bowl 5.0 (Online). Themes: Beginner Friendly, Databases, Gaming."
+      "description": "Devpost invites builders to join AQX Sports Analytics Data Bowl 5.0 (Online). Themes: Beginner Friendly, Databases, Gaming.",
+      "startDate": "2026-12-20",
+      "endDate": "2027-01-05"
     },
     {
       "id": "devpost-32355",
@@ -199,7 +211,9 @@
       "url": "https://gil-math-modeling.devpost.com/",
       "thumbnail": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
       "verifiedLive": true,
-      "description": "GlobalInnovationLeague invites builders to join Global Mathematical Modeling & Innovation Challenge (Online). Themes: Beginner Friendly, Education, Low/No Code."
+      "description": "GlobalInnovationLeague invites builders to join Global Mathematical Modeling & Innovation Challenge (Online). Themes: Beginner Friendly, Education, Low/No Code.",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-27"
     },
     {
       "id": "devpost-32421",
@@ -209,7 +223,7 @@
       "status": "open",
       "mode": "In-Person",
       "location": "nigeria",
-      "region": "Global",
+      "region": "Other",
       "dates": "Dec 18 - 24, 2026",
       "timeLeft": "about 14 hours left",
       "daysLeft": 0,
@@ -228,7 +242,9 @@
       "url": "https://plus.devpost.com/",
       "thumbnail": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
       "verifiedLive": true,
-      "description": "plus mobile invites builders to join plus (In-Person). Themes: Communication, Databases, Web."
+      "description": "plus mobile invites builders to join plus (In-Person). Themes: Communication, Databases, Web.",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-24"
     },
     {
       "id": "devpost-32197",
@@ -257,7 +273,9 @@
       "url": "https://nebiusaibuilderhackathon.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/215/045/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "nebius invites builders to join Nebius AI Builder Hackathon (Online). Themes: Machine Learning/AI, Beginner Friendly, Robotic Process Automation."
+      "description": "nebius invites builders to join Nebius AI Builder Hackathon (Online). Themes: Machine Learning/AI, Beginner Friendly, Robotic Process Automation.",
+      "startDate": "2026-12-18",
+      "endDate": "2027-03-11"
     },
     {
       "id": "devpost-32395",
@@ -286,7 +304,9 @@
       "url": "https://checkpoint-x-lineage.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/192/666/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Checkpoint invites builders to join checkpoint x lineage — unfinished business (Online). Themes: Beginner Friendly, Machine Learning/AI, Open Ended."
+      "description": "Checkpoint invites builders to join checkpoint x lineage — unfinished business (Online). Themes: Beginner Friendly, Machine Learning/AI, Open Ended.",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-27"
     },
     {
       "id": "devpost-32387",
@@ -296,7 +316,7 @@
       "status": "open",
       "mode": "In-Person",
       "location": "Vietnam",
-      "region": "Global",
+      "region": "India / Asia",
       "dates": "Dec 22 - 28, 2026",
       "timeLeft": "4 days left",
       "daysLeft": 4,
@@ -315,7 +335,9 @@
       "url": "https://agora-edtech-sprint-hcm.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/182/325/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "VisionTech invites builders to join Agora Edtech Sprint (HCM) (In-Person). Themes: Communication, DevOps, Web."
+      "description": "VisionTech invites builders to join Agora Edtech Sprint (HCM) (In-Person). Themes: Communication, DevOps, Web.",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-28"
     },
     {
       "id": "devpost-32274",
@@ -344,7 +366,9 @@
       "url": "https://neuroai-hackathon.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/171/744/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "NeuroAI Initiative invites builders to join NeuroAI Hackathon (Online). Themes: Machine Learning/AI, Mobile, Web."
+      "description": "NeuroAI Initiative invites builders to join NeuroAI Hackathon (Online). Themes: Machine Learning/AI, Mobile, Web.",
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-27"
     },
     {
       "id": "devpost-32370",
@@ -373,7 +397,9 @@
       "url": "https://future-materials.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/155/923/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "GlobalInnovationLeague invites builders to join Future Materials (Online). Themes: Beginner Friendly, Design, Education."
+      "description": "GlobalInnovationLeague invites builders to join Future Materials (Online). Themes: Beginner Friendly, Design, Education.",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-26"
     },
     {
       "id": "devpost-32372",
@@ -402,7 +428,9 @@
       "url": "https://smart-infrastructure.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/156/031/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "GlobalInnovationLeague invites builders to join Smart Infrastructure (Online). Themes: Beginner Friendly, IoT, Social Good."
+      "description": "GlobalInnovationLeague invites builders to join Smart Infrastructure (Online). Themes: Beginner Friendly, IoT, Social Good.",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-26"
     },
     {
       "id": "devpost-32369",
@@ -431,7 +459,9 @@
       "url": "https://computational-science.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/155/046/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "GlobalInnovationLeague invites builders to join Computational Science Challenge (Online). Themes: Beginner Friendly, Education, Machine Learning/AI."
+      "description": "GlobalInnovationLeague invites builders to join Computational Science Challenge (Online). Themes: Beginner Friendly, Education, Machine Learning/AI.",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-26"
     },
     {
       "id": "devpost-32228",
@@ -460,7 +490,9 @@
       "url": "https://constructed-2026.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/116/897/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "LeapOn invites builders to join ConstructEd 2026 (Online). Themes: Education, Machine Learning/AI, Open Ended."
+      "description": "LeapOn invites builders to join ConstructEd 2026 (Online). Themes: Education, Machine Learning/AI, Open Ended.",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-29"
     },
     {
       "id": "devpost-32350",
@@ -487,7 +519,9 @@
       "url": "https://csai-research-winter-26.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/131/548/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Cal Poly San Luis Obispo invites builders to join CSAI RESEARCH | WINTER 26 (Online). Themes: Machine Learning/AI."
+      "description": "Cal Poly San Luis Obispo invites builders to join CSAI RESEARCH | WINTER 26 (Online). Themes: Machine Learning/AI.",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-31"
     },
     {
       "id": "devpost-32343",
@@ -516,7 +550,9 @@
       "url": "https://ai-in-finance-investing.devpost.com/",
       "thumbnail": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
       "verifiedLive": true,
-      "description": "Open Health AI Collective invites builders to join AI in Finance: Investing & Financial Decisions (Online). Themes: Beginner Friendly, Fintech, Machine Learning/AI."
+      "description": "Open Health AI Collective invites builders to join AI in Finance: Investing & Financial Decisions (Online). Themes: Beginner Friendly, Fintech, Machine Learning/AI.",
+      "startDate": "2026-12-10",
+      "endDate": "2027-01-10"
     },
     {
       "id": "devpost-32284",
@@ -545,7 +581,9 @@
       "url": "https://global-fintech-2026.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/053/879/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "GlobalInnovationLeague invites builders to join Global FinTech Innovation Challenge 2026 (Online). Themes: Beginner Friendly, Fintech, Machine Learning/AI."
+      "description": "GlobalInnovationLeague invites builders to join Global FinTech Innovation Challenge 2026 (Online). Themes: Beginner Friendly, Fintech, Machine Learning/AI.",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-27"
     },
     {
       "id": "devpost-32334",
@@ -574,7 +612,9 @@
       "url": "https://biodiscovery.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/100/196/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "GlobalInnovationLeague invites builders to join BioDiscovery: Exploring the Science of Life (Online). Themes: Beginner Friendly, Education, Health."
+      "description": "GlobalInnovationLeague invites builders to join BioDiscovery: Exploring the Science of Life (Online). Themes: Beginner Friendly, Education, Health.",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-26"
     },
     {
       "id": "devpost-32337",
@@ -603,7 +643,9 @@
       "url": "https://genomex.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/100/345/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "GlobalInnovationLeague invites builders to join GenomeX: Decoding the Blueprint of Life (Online). Themes: Beginner Friendly, Education, Health."
+      "description": "GlobalInnovationLeague invites builders to join GenomeX: Decoding the Blueprint of Life (Online). Themes: Beginner Friendly, Education, Health.",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-26"
     },
     {
       "id": "devpost-32335",
@@ -632,7 +674,9 @@
       "url": "https://neuro-quest.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/100/307/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "GlobalInnovationLeague invites builders to join NeuroQuest - Exploring the Science of the Mind (Online). Themes: Beginner Friendly, Health, Machine Learning/AI."
+      "description": "GlobalInnovationLeague invites builders to join NeuroQuest - Exploring the Science of the Mind (Online). Themes: Beginner Friendly, Health, Machine Learning/AI.",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-26"
     },
     {
       "id": "devpost-31641",
@@ -661,7 +705,9 @@
       "url": "https://agentra-2k26.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/079/626/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Innovation Hacks invites builders to join AGENTRA 2K26 (Online). Themes: Machine Learning/AI, Open Ended, Productivity."
+      "description": "Innovation Hacks invites builders to join AGENTRA 2K26 (Online). Themes: Machine Learning/AI, Open Ended, Productivity.",
+      "startDate": "2026-12-04",
+      "endDate": "2027-02-12"
     },
     {
       "id": "devpost-32319",
@@ -690,7 +736,9 @@
       "url": "https://forgehacks-december-2026.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/080/048/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "ForgeHacks invites builders to join ForgeHacks December 2026 (Online). Themes: Beginner Friendly, Machine Learning/AI, Social Good."
+      "description": "ForgeHacks invites builders to join ForgeHacks December 2026 (Online). Themes: Beginner Friendly, Machine Learning/AI, Social Good.",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-27"
     },
     {
       "id": "devpost-32134",
@@ -719,7 +767,9 @@
       "url": "https://devwoc.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/064/459/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Hackspire AI invites builders to join Dev Winter of Creativity (Online). Themes: Enterprise, Low/No Code, Productivity."
+      "description": "Hackspire AI invites builders to join Dev Winter of Creativity (Online). Themes: Enterprise, Low/No Code, Productivity.",
+      "startDate": "2026-12-02",
+      "endDate": "2026-12-24"
     },
     {
       "id": "devpost-31893",
@@ -748,7 +798,9 @@
       "url": "https://twilio.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/786/948/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Twilio invites builders to join Twilio Voice AI Hackathon (Online). Themes: Machine Learning/AI, Communication, Voice skills."
+      "description": "Twilio invites builders to join Twilio Voice AI Hackathon (Online). Themes: Machine Learning/AI, Communication, Voice skills.",
+      "startDate": "2026-12-01",
+      "endDate": "2027-01-25"
     },
     {
       "id": "devpost-32282",
@@ -777,7 +829,9 @@
       "url": "https://urbanforge.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/053/798/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "GlobalInnovationLeague invites builders to join UrbanForge: Engineering Tomorrow's Cities (Online). Themes: Beginner Friendly, Machine Learning/AI, Social Good."
+      "description": "GlobalInnovationLeague invites builders to join UrbanForge: Engineering Tomorrow's Cities (Online). Themes: Beginner Friendly, Machine Learning/AI, Social Good.",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-28"
     },
     {
       "id": "devpost-32285",
@@ -806,7 +860,9 @@
       "url": "https://ai-for-humanity.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/053/856/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "GlobalInnovationLeague invites builders to join AI for Humanity (Online). Themes: Beginner Friendly, Machine Learning/AI, Social Good."
+      "description": "GlobalInnovationLeague invites builders to join AI for Humanity (Online). Themes: Beginner Friendly, Machine Learning/AI, Social Good.",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-27"
     },
     {
       "id": "devpost-32267",
@@ -835,7 +891,9 @@
       "url": "https://ecwoc.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/031/238/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "elite coders invites builders to join Global Open source competition (Elite Coders Winter of Code) (Online). Themes: Beginner Friendly, Low/No Code, Open Ended."
+      "description": "elite coders invites builders to join Global Open source competition (Elite Coders Winter of Code) (Online). Themes: Beginner Friendly, Low/No Code, Open Ended.",
+      "startDate": "2026-11-29",
+      "endDate": "2026-12-31"
     },
     {
       "id": "devpost-30359",
@@ -864,7 +922,9 @@
       "url": "https://cracklehacks.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/001/987/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Hyperlattice invites builders to join CrackleHacks (Online). Themes: Education, Gaming, Web."
+      "description": "Hyperlattice invites builders to join CrackleHacks (Online). Themes: Education, Gaming, Web.",
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-30"
     },
     {
       "id": "devpost-32026",
@@ -893,7 +953,9 @@
       "url": "https://cognizant-agenticweb.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/839/029/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Cognizant invites builders to join Open Agentic Web Challenge (Online). Themes: Machine Learning/AI, Web, Social Good."
+      "description": "Cognizant invites builders to join Open Agentic Web Challenge (Online). Themes: Machine Learning/AI, Web, Social Good.",
+      "startDate": "2026-11-11",
+      "endDate": "2027-01-11"
     },
     {
       "id": "devpost-31571",
@@ -922,7 +984,9 @@
       "url": "https://cloud9.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/636/541/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Cloud9 invites builders to join Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 (Online). Themes: Databases, Gaming, Machine Learning/AI."
+      "description": "Cloud9 invites builders to join Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 (Online). Themes: Databases, Gaming, Machine Learning/AI.",
+      "startDate": "2026-11-17",
+      "endDate": "2027-01-12"
     },
     {
       "id": "devpost-30455",
@@ -951,7 +1015,9 @@
       "url": "https://cosmohacks.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/321/162/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Cosmo Hacks invites builders to join Cosmo Hacks 2026 (Online). Themes: Beginner Friendly, Open Ended, Education."
+      "description": "Cosmo Hacks invites builders to join Cosmo Hacks 2026 (Online). Themes: Beginner Friendly, Open Ended, Education.",
+      "startDate": "2026-12-19",
+      "endDate": "2027-01-18"
     },
     {
       "id": "devpost-31886",
@@ -980,7 +1046,9 @@
       "url": "https://pico-space-program.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/207/671/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "XR Bootcamp invites builders to join Build with AI - PICO Space Program (Online). Themes: AR/VR, Machine Learning/AI, Web."
+      "description": "XR Bootcamp invites builders to join Build with AI - PICO Space Program (Online). Themes: AR/VR, Machine Learning/AI, Web.",
+      "startDate": "2026-11-18",
+      "endDate": "2027-02-01"
     },
     {
       "id": "devpost-31787",
@@ -1009,7 +1077,9 @@
       "url": "https://genhacks-open.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/989/370/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Shail & Sharaf invites builders to join GenHacks (Online). Themes: Beginner Friendly, IoT, Machine Learning/AI."
+      "description": "Shail & Sharaf invites builders to join GenHacks (Online). Themes: Beginner Friendly, IoT, Machine Learning/AI.",
+      "startDate": "2026-11-01",
+      "endDate": "2026-12-26"
     },
     {
       "id": "devpost-31972",
@@ -1038,7 +1108,9 @@
       "url": "https://slayy-hacks.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/785/867/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "cite & slayy invites builders to join SLAY HACKS (Online). Themes: Beginner Friendly, Open Ended, Machine Learning/AI."
+      "description": "cite & slayy invites builders to join SLAY HACKS (Online). Themes: Beginner Friendly, Open Ended, Machine Learning/AI.",
+      "startDate": "2026-11-07",
+      "endDate": "2026-12-25"
     },
     {
       "id": "devpost-32231",
@@ -1067,7 +1139,9 @@
       "url": "https://zyrelyx-global-ai-hackathon.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/996/562/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Zyrelyx invites builders to join Zyrelyx Global AI Hackathon (Online). Themes: Machine Learning/AI, Open Ended, Web."
+      "description": "Zyrelyx invites builders to join Zyrelyx Global AI Hackathon (Online). Themes: Machine Learning/AI, Open Ended, Web.",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-31"
     },
     {
       "id": "devpost-30740",
@@ -1096,7 +1170,9 @@
       "url": "https://code-for-humanity.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/909/585/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "nill invites builders to join Code for Humanity (Online). Themes: Education, Machine Learning/AI, Web."
+      "description": "nill invites builders to join Code for Humanity (Online). Themes: Education, Machine Learning/AI, Web.",
+      "startDate": "2026-07-16",
+      "endDate": "2027-01-15"
     },
     {
       "id": "devpost-32103",
@@ -1123,7 +1199,9 @@
       "url": "https://syntax-hacks-2026.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/854/379/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Syntax Hacks Team invites builders to join Syntax Hacks 2026 (Online). Themes: Open Ended."
+      "description": "Syntax Hacks Team invites builders to join Syntax Hacks 2026 (Online). Themes: Open Ended.",
+      "startDate": "2026-12-14",
+      "endDate": "2027-01-17"
     },
     {
       "id": "devpost-32230",
@@ -1152,7 +1230,9 @@
       "url": "https://hackthefashion-global-26.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/994/680/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "AI SKILLS LAB KIET invites builders to join HackTheFashion Global'26 (Online). Themes: AR/VR, Beginner Friendly, Machine Learning/AI."
+      "description": "AI SKILLS LAB KIET invites builders to join HackTheFashion Global'26 (Online). Themes: AR/VR, Beginner Friendly, Machine Learning/AI.",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-31"
     },
     {
       "id": "devpost-31905",
@@ -1181,7 +1261,9 @@
       "url": "https://teens-in-ai.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/903/863/datas/medium_square.jpg",
       "verifiedLive": true,
-      "description": "Teens in AI invites builders to join Teens in AI Global Challenge 2027 (Online). Themes: Databases, Web, Beginner Friendly."
+      "description": "Teens in AI invites builders to join Teens in AI Global Challenge 2027 (Online). Themes: Databases, Web, Beginner Friendly.",
+      "startDate": "2026-11-15",
+      "endDate": "2027-02-15"
     },
     {
       "id": "devpost-30764",
@@ -1210,7 +1292,9 @@
       "url": "https://syntax-summit.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/929/208/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Student Organization invites builders to join Syntax Summit (Online). Themes: DevOps, Machine Learning/AI, Robotic Process Automation."
+      "description": "Student Organization invites builders to join Syntax Summit (Online). Themes: DevOps, Machine Learning/AI, Robotic Process Automation.",
+      "startDate": "2026-07-18",
+      "endDate": "2027-01-14"
     },
     {
       "id": "devpost-32071",
@@ -1239,7 +1323,9 @@
       "url": "https://awspartnerautomation.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/933/759/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Amazon invites builders to join AWS Partnerships re:Imagined - Agents and Automations Hackathon (Online). Themes: Machine Learning/AI, Enterprise, Productivity."
+      "description": "Amazon invites builders to join AWS Partnerships re:Imagined - Agents and Automations Hackathon (Online). Themes: Machine Learning/AI, Enterprise, Productivity.",
+      "startDate": "2026-11-18",
+      "endDate": "2027-01-20"
     },
     {
       "id": "devpost-31108",
@@ -1268,7 +1354,9 @@
       "url": "https://innovart2027.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/163/349/datas/medium_square.jpg",
       "verifiedLive": true,
-      "description": "Binnovative invites builders to join InnovArt 2027: Art and Technology Hack Day (Online). Themes: Music/Art, Beginner Friendly, Open Ended."
+      "description": "Binnovative invites builders to join InnovArt 2027: Art and Technology Hack Day (Online). Themes: Music/Art, Beginner Friendly, Open Ended.",
+      "startDate": "2026-08-23",
+      "endDate": "2027-01-02"
     },
     {
       "id": "devpost-32093",
@@ -1297,7 +1385,9 @@
       "url": "https://frontier26.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/855/318/datas/medium_square.jpg",
       "verifiedLive": true,
-      "description": "LoveHack invites builders to join FRONTIER//26 (Online). Themes: Machine Learning/AI, Beginner Friendly, Low/No Code."
+      "description": "LoveHack invites builders to join FRONTIER//26 (Online). Themes: Machine Learning/AI, Beginner Friendly, Low/No Code.",
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-24"
     },
     {
       "id": "devpost-31873",
@@ -1326,7 +1416,9 @@
       "url": "https://hackout-branchout.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/705/871/datas/medium_square.jpg",
       "verifiedLive": true,
-      "description": "BranchOut! invites builders to join HackOut! 2027 (Online). Themes: Quantum, Beginner Friendly, Social Good."
+      "description": "BranchOut! invites builders to join HackOut! 2027 (Online). Themes: Quantum, Beginner Friendly, Social Good.",
+      "startDate": "2026-11-03",
+      "endDate": "2027-02-01"
     },
     {
       "id": "devpost-32133",
@@ -1355,7 +1447,9 @@
       "url": "https://creators-ai-winter-challenge.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/966/592/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Creators AI  invites builders to join Creators AI Winter Challenge  (Online). Themes: Enterprise, Fintech, Productivity."
+      "description": "Creators AI  invites builders to join Creators AI Winter Challenge  (Online). Themes: Enterprise, Fintech, Productivity.",
+      "startDate": "2026-11-19",
+      "endDate": "2026-12-24"
     },
     {
       "id": "devpost-32218",
@@ -1384,7 +1478,9 @@
       "url": "https://perceive-drawing-challenge.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/987/844/datas/medium_square.jpeg",
       "verifiedLive": true,
-      "description": "Perceive invites builders to join Global Perceive Drawing Challenge   (Online). Themes: Beginner Friendly, Design, Music/Art."
+      "description": "Perceive invites builders to join Global Perceive Drawing Challenge   (Online). Themes: Beginner Friendly, Design, Music/Art.",
+      "startDate": "2026-11-23",
+      "endDate": "2026-12-26"
     },
     {
       "id": "devpost-30463",
@@ -1413,7 +1509,9 @@
       "url": "https://developerweek-2027-hackathon.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/828/557/datas/medium_square.jpg",
       "verifiedLive": true,
-      "description": "DevNetwork invites builders to join DeveloperWeek 2027 Hackathon (Online). Themes: Enterprise, IoT, Machine Learning/AI."
+      "description": "DevNetwork invites builders to join DeveloperWeek 2027 Hackathon (Online). Themes: Enterprise, IoT, Machine Learning/AI.",
+      "startDate": "2027-01-25",
+      "endDate": "2027-02-11"
     },
     {
       "id": "devpost-31222",
@@ -1442,7 +1540,9 @@
       "url": "https://checkpoint-1.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/966/540/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Checkpoint invites builders to join checkpoint 1 — games for good (Online). Themes: Gaming, Machine Learning/AI, Social Good."
+      "description": "Checkpoint invites builders to join checkpoint 1 — games for good (Online). Themes: Gaming, Machine Learning/AI, Social Good.",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-10"
     },
     {
       "id": "devpost-32213",
@@ -1471,7 +1571,9 @@
       "url": "https://sunnyhacks-jan-2027.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/997/404/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "SunnyHacks invites builders to join SunnyHacks Jan 2027 (Online). Themes: Beginner Friendly, Machine Learning/AI, Productivity."
+      "description": "SunnyHacks invites builders to join SunnyHacks Jan 2027 (Online). Themes: Beginner Friendly, Machine Learning/AI, Productivity.",
+      "startDate": "2027-01-25",
+      "endDate": "2027-02-01"
     },
     {
       "id": "devpost-30340",
@@ -1500,7 +1602,9 @@
       "url": "https://hacktitan.devpost.com/",
       "thumbnail": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
       "verifiedLive": true,
-      "description": "IWU invites builders to join HackTitan (Online). Themes: Beginner Friendly, Databases, DevOps."
+      "description": "IWU invites builders to join HackTitan (Online). Themes: Beginner Friendly, Databases, DevOps.",
+      "startDate": "2027-02-02",
+      "endDate": "2027-02-04"
     },
     {
       "id": "devpost-31134",
@@ -1527,7 +1631,9 @@
       "url": "https://machineage.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/988/522/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Paramam invites builders to join MACHINE AGE (Online). Themes: Machine Learning/AI."
+      "description": "Paramam invites builders to join MACHINE AGE (Online). Themes: Machine Learning/AI.",
+      "startDate": "2027-01-01",
+      "endDate": "2027-03-31"
     },
     {
       "id": "devpost-31535",
@@ -1556,7 +1662,9 @@
       "url": "https://build-beyond.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/500/480/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "OSC invites builders to join Build Beyond Hackathon (Online). Themes: Beginner Friendly, Open Ended, Productivity."
+      "description": "OSC invites builders to join Build Beyond Hackathon (Online). Themes: Beginner Friendly, Open Ended, Productivity.",
+      "startDate": "2027-03-01",
+      "endDate": "2027-03-15"
     },
     {
       "id": "devpost-29914",
@@ -1585,7 +1693,9 @@
       "url": "https://women-in-data-2026.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/019/765/datas/medium_square.jpg",
       "verifiedLive": true,
-      "description": "women in data invites builders to join Women in Data 2026 (Online). Themes: Education, Fintech, Machine Learning/AI."
+      "description": "women in data invites builders to join Women in Data 2026 (Online). Themes: Education, Fintech, Machine Learning/AI.",
+      "startDate": "2027-01-20",
+      "endDate": "2027-01-23"
     },
     {
       "id": "devpost-27097",
@@ -1642,7 +1752,9 @@
       "url": "https://gnec-hackathon-2027-winter.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/700/868/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Global NGO Executive Committee invites builders to join GNEC Hackathon 2027 Winter - Compete For UN-Affiliated/NGO Internships & Prizes (Online). Themes: Beginner Friendly, Education, Social Good."
+      "description": "Global NGO Executive Committee invites builders to join GNEC Hackathon 2027 Winter - Compete For UN-Affiliated/NGO Internships & Prizes (Online). Themes: Beginner Friendly, Education, Social Good.",
+      "startDate": "2027-01-26",
+      "endDate": "2027-03-26"
     },
     {
       "id": "devpost-31827",
@@ -1671,7 +1783,9 @@
       "url": "https://aiforhumanimpact.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/631/248/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "AI for Human Impact invites builders to join AI for Human Impact (Online). Themes: Beginner Friendly, Machine Learning/AI, Social Good."
+      "description": "AI for Human Impact invites builders to join AI for Human Impact (Online). Themes: Beginner Friendly, Machine Learning/AI, Social Good.",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-13"
     },
     {
       "id": "devpost-32308",
@@ -1700,7 +1814,9 @@
       "url": "https://frost-byte.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/068/717/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "FrostByte invites builders to join FrostByte (Online). Themes: Health, Machine Learning/AI, Beginner Friendly."
+      "description": "FrostByte invites builders to join FrostByte (Online). Themes: Health, Machine Learning/AI, Beginner Friendly.",
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-17"
     },
     {
       "id": "devpost-29135",
@@ -1729,7 +1845,9 @@
       "url": "https://brewing-codes-4-0.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/427/203/datas/medium_square.jpeg",
       "verifiedLive": true,
-      "description": "HARD MODE invites builders to join Brewing Codes 4.0 (Online). Themes: Low/No Code, Machine Learning/AI, Web."
+      "description": "HARD MODE invites builders to join Brewing Codes 4.0 (Online). Themes: Low/No Code, Machine Learning/AI, Web.",
+      "startDate": "2028-03-12",
+      "endDate": "2028-03-27"
     },
     {
       "id": "devpost-32255",
@@ -1758,7 +1876,9 @@
       "url": "https://burhacks.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/015/070/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "BurHacks invites builders to join BurHacks - AI For The Little Things (Online). Themes: AR/VR, Machine Learning/AI, Open Ended."
+      "description": "BurHacks invites builders to join BurHacks - AI For The Little Things (Online). Themes: AR/VR, Machine Learning/AI, Open Ended.",
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-12"
     },
     {
       "id": "devpost-32296",
@@ -1787,7 +1907,9 @@
       "url": "https://12-days-of-ai.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/062/007/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Westwood AI Club invites builders to join 12 days of AI (Online). Themes: Beginner Friendly, Machine Learning/AI, Open Ended."
+      "description": "Westwood AI Club invites builders to join 12 days of AI (Online). Themes: Beginner Friendly, Machine Learning/AI, Open Ended.",
+      "startDate": "2026-12-25",
+      "endDate": "2027-01-14"
     },
     {
       "id": "devpost-32320",
@@ -1816,7 +1938,9 @@
       "url": "https://interloop-ai-hackathon.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/122/197/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Interloop Consulting invites builders to join Interloop AI Hackathon (In-Person). Themes: Cybersecurity, E-commerce/Retail, Machine Learning/AI."
+      "description": "Interloop Consulting invites builders to join Interloop AI Hackathon (In-Person). Themes: Cybersecurity, E-commerce/Retail, Machine Learning/AI.",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-07"
     },
     {
       "id": "devpost-31918",
@@ -1826,7 +1950,7 @@
       "status": "upcoming",
       "mode": "In-Person",
       "location": "The College of New Jersey ",
-      "region": "Global",
+      "region": "North America",
       "dates": "Feb 27 - 28, 2027",
       "timeLeft": "Upcoming",
       "daysLeft": 65,
@@ -1845,7 +1969,9 @@
       "url": "https://hacktcnj-2027.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/729/239/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "HackTCNJ invites builders to join HackTCNJ 2027 (In-Person). Themes: Beginner Friendly, Cybersecurity, Design."
+      "description": "HackTCNJ invites builders to join HackTCNJ 2027 (In-Person). Themes: Beginner Friendly, Cybersecurity, Design.",
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-28"
     },
     {
       "id": "devpost-32067",
@@ -1874,7 +2000,9 @@
       "url": "https://hackthecure.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/890/449/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "HackTheCure invites builders to join HackTheCure (Online). Themes: Beginner Friendly, Health, Social Good."
+      "description": "HackTheCure invites builders to join HackTheCure (Online). Themes: Beginner Friendly, Health, Social Good.",
+      "startDate": "2026-12-27",
+      "endDate": "2027-01-02"
     },
     {
       "id": "devpost-32377",
@@ -1903,7 +2031,9 @@
       "url": "https://moss-inference-hackathon-blb.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/164/517/datas/medium_square.jpeg",
       "verifiedLive": true,
-      "description": "Moss invites builders to join Moss Inference Hackathon (Bengaluru Edition) (In-Person). Themes: Databases, Machine Learning/AI, Robotic Process Automation."
+      "description": "Moss invites builders to join Moss Inference Hackathon (Bengaluru Edition) (In-Person). Themes: Databases, Machine Learning/AI, Robotic Process Automation.",
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-19"
     },
     {
       "id": "devpost-28629",
@@ -1913,7 +2043,7 @@
       "status": "upcoming",
       "mode": "In-Person",
       "location": "Tully Community Branch Library",
-      "region": "Global",
+      "region": "Other",
       "dates": "Mar 03 - 10, 2027",
       "timeLeft": "Upcoming",
       "daysLeft": 69,
@@ -1932,7 +2062,9 @@
       "url": "https://techtotreasure.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/303/066/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "bin to better invites builders to join Tech to Treasure Hackathon (In-Person). Themes: Beginner Friendly, Education, Social Good."
+      "description": "bin to better invites builders to join Tech to Treasure Hackathon (In-Person). Themes: Beginner Friendly, Education, Social Good.",
+      "startDate": "2027-03-03",
+      "endDate": "2027-03-10"
     },
     {
       "id": "devpost-31722",
@@ -1961,7 +2093,9 @@
       "url": "https://developerweek-new-york-2027.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/959/088/datas/medium_square.jpg",
       "verifiedLive": true,
-      "description": "DevNetwork invites builders to join DeveloperWeek New York 2027 Hackathon (Online). Themes: DevOps, Enterprise, Machine Learning/AI."
+      "description": "DevNetwork invites builders to join DeveloperWeek New York 2027 Hackathon (Online). Themes: DevOps, Enterprise, Machine Learning/AI.",
+      "startDate": "2027-05-31",
+      "endDate": "2027-06-17"
     },
     {
       "id": "devpost-31141",
@@ -1990,7 +2124,9 @@
       "url": "https://hackstorm3.devpost.com/",
       "thumbnail": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
       "verifiedLive": true,
-      "description": "HackStorm invites builders to join HackStorm 3.0: Sense, Think and Act (In-Person). Themes: DevOps, IoT, Robotic Process Automation."
+      "description": "HackStorm invites builders to join HackStorm 3.0: Sense, Think and Act (In-Person). Themes: DevOps, IoT, Robotic Process Automation.",
+      "startDate": "2027-01-15",
+      "endDate": "2027-01-17"
     },
     {
       "id": "devpost-31882",
@@ -2019,7 +2155,9 @@
       "url": "https://csaic-hackaithon.devpost.com/",
       "thumbnail": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
       "verifiedLive": true,
-      "description": "Computer Science and AI Circle @ IISH invites builders to join CSAIC Hack-AI-Thon (Online). Themes: Education, Machine Learning/AI, Social Good."
+      "description": "Computer Science and AI Circle @ IISH invites builders to join CSAIC Hack-AI-Thon (Online). Themes: Education, Machine Learning/AI, Social Good.",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-11"
     },
     {
       "id": "devpost-32166",
@@ -2048,7 +2186,9 @@
       "url": "https://launchlyapp.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/945/667/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Launchly invites builders to join Launchly Project Sprint (Online). Themes: Beginner Friendly, Open Ended, Social Good."
+      "description": "Launchly invites builders to join Launchly Project Sprint (Online). Themes: Beginner Friendly, Open Ended, Social Good.",
+      "startDate": "2027-01-27",
+      "endDate": "2027-02-24"
     },
     {
       "id": "devpost-28304",
@@ -2058,7 +2198,7 @@
       "status": "upcoming",
       "mode": "In-Person",
       "location": "Healey Family Student Center",
-      "region": "Global",
+      "region": "Other",
       "dates": "Jan 22 - 24, 2027",
       "timeLeft": "Upcoming",
       "daysLeft": 29,
@@ -2077,7 +2217,9 @@
       "url": "https://hoya-hacks-2027.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/005/778/923/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Hoya Hacks invites builders to join Hoya Hacks 2027 (In-Person). Themes: Beginner Friendly, Open Ended, Social Good."
+      "description": "Hoya Hacks invites builders to join Hoya Hacks 2027 (In-Person). Themes: Beginner Friendly, Open Ended, Social Good.",
+      "startDate": "2027-01-22",
+      "endDate": "2027-01-24"
     },
     {
       "id": "devpost-30689",
@@ -2087,7 +2229,7 @@
       "status": "upcoming",
       "mode": "In-Person",
       "location": "Sheridan College Hazel McCallion Campus",
-      "region": "Global",
+      "region": "Other",
       "dates": "Apr 23 - 25, 2027",
       "timeLeft": "Upcoming",
       "daysLeft": 120,
@@ -2106,7 +2248,9 @@
       "url": "https://bearhacks2027.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/874/689/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "BearHacks invites builders to join BearHacks 2027 (In-Person). Themes: Machine Learning/AI, Mobile, Web."
+      "description": "BearHacks invites builders to join BearHacks 2027 (In-Person). Themes: Machine Learning/AI, Mobile, Web.",
+      "startDate": "2027-04-23",
+      "endDate": "2027-04-25"
     },
     {
       "id": "devpost-32346",
@@ -2135,7 +2279,9 @@
       "url": "https://defy-27.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/123/048/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "VIT Chennai invites builders to join DeFy'27 (In-Person). Themes: Beginner Friendly, Blockchain, Open Ended."
+      "description": "VIT Chennai invites builders to join DeFy'27 (In-Person). Themes: Beginner Friendly, Blockchain, Open Ended.",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-10"
     },
     {
       "id": "devpost-32360",
@@ -2164,7 +2310,9 @@
       "url": "https://students-in-ai-build-challenge.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/148/662/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Students in AI invites builders to join Students in AI Build Challenge (Online). Themes: Beginner Friendly, Machine Learning/AI, Social Good."
+      "description": "Students in AI invites builders to join Students in AI Build Challenge (Online). Themes: Beginner Friendly, Machine Learning/AI, Social Good.",
+      "startDate": "2027-01-09",
+      "endDate": "2027-02-01"
     },
     {
       "id": "devpost-30163",
@@ -2193,7 +2341,9 @@
       "url": "https://h-a-r-d-hack-2027.devpost.com/",
       "thumbnail": "https://assets.devpost.com/assets/defaults/thumbnail-placeholder-8c916ef4da99a222ce6ece077c71c7e282f071f830747b2abb5718018cbfa699.gif",
       "verifiedLive": true,
-      "description": "HKN (Eta Kappa Nu) invites builders to join H.A.R.D. Hack 2027 (In-Person). Themes: Beginner Friendly, Education, Health."
+      "description": "HKN (Eta Kappa Nu) invites builders to join H.A.R.D. Hack 2027 (In-Person). Themes: Beginner Friendly, Education, Health.",
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-24"
     },
     {
       "id": "devpost-32082",
@@ -2222,7 +2372,9 @@
       "url": "https://devnetwork-api-hackathon-2027.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/045/891/datas/medium_square.jpg",
       "verifiedLive": true,
-      "description": "DevNetwork invites builders to join DevNetwork [API + Cloud + AI] Hackathon 2027 (Online). Themes: IoT, Low/No Code, Machine Learning/AI."
+      "description": "DevNetwork invites builders to join DevNetwork [API + Cloud + AI] Hackathon 2027 (Online). Themes: IoT, Low/No Code, Machine Learning/AI.",
+      "startDate": "2027-09-03",
+      "endDate": "2027-09-10"
     },
     {
       "id": "devpost-32357",
@@ -2251,7 +2403,9 @@
       "url": "https://innovation-ai.devpost.com/",
       "thumbnail": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/006/138/063/datas/medium_square.png",
       "verifiedLive": true,
-      "description": "Butt Networks invites builders to join Innovation AI (Online). Themes: Beginner Friendly, Web, Machine Learning/AI."
+      "description": "Butt Networks invites builders to join Innovation AI (Online). Themes: Beginner Friendly, Web, Machine Learning/AI.",
+      "startDate": "2027-01-15",
+      "endDate": "2027-01-22"
     },
     {
       "id": "mlh-ghw-beginners-2027",
@@ -2275,13 +2429,15 @@
       "prizeText": "Swag, Badges & Sponsor Prizes",
       "prizeUsd": 0,
       "hasCashPrize": false,
-      "participants": 5000,
+      "participants": 0,
       "featured": true,
       "entryFee": "Free",
       "url": "https://ghw.mlh.com/",
       "thumbnail": null,
       "verifiedLive": false,
-      "description": "A week-long beginner-focused festival of live coding workshops, mini-challenges, and community support designed for first-time hackers."
+      "description": "A week-long beginner-focused festival of live coding workshops, mini-challenges, and community support designed for first-time hackers.",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-15"
     },
     {
       "id": "mlh-hack-canada-2027",
@@ -2304,13 +2460,77 @@
       "prizeText": "Sponsor Prizes & Hardware Tracks",
       "prizeUsd": 0,
       "hasCashPrize": false,
-      "participants": 600,
+      "participants": 0,
       "featured": false,
       "entryFee": "Free",
       "url": "https://www.mlh.com/seasons/2027/events",
       "thumbnail": null,
       "verifiedLive": false,
-      "description": "Official MLH 2027 season in-person hackathon in Toronto bringing together student builders, mentors, and sponsors."
+      "description": "Official MLH 2027 season in-person hackathon in Toronto bringing together student builders, mentors, and sponsors.",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-10"
+    },
+    {
+      "id": "mlh-shehacks-11",
+      "title": "SheHacks+ 11",
+      "platform": "MLH",
+      "organizer": "SheHacks+ (MLH 2027 Season)",
+      "status": "upcoming",
+      "mode": "In-Person",
+      "location": "North America (MLH Hub)",
+      "region": "North America",
+      "dates": "Jan 08 - Jan 10, 2027",
+      "timeLeft": "Starts Jan 8",
+      "daysLeft": 15,
+      "themes": [
+        "Beginner Friendly",
+        "Social Good",
+        "Education"
+      ],
+      "level": "Beginner Friendly",
+      "prizeText": "Cash & Sponsor Prizes",
+      "prizeUsd": 5000,
+      "hasCashPrize": true,
+      "participants": 0,
+      "featured": false,
+      "entryFee": "Free",
+      "url": "https://www.mlh.com/seasons/2027/events",
+      "thumbnail": null,
+      "verifiedLive": false,
+      "description": "Inclusive, beginner-welcoming MLH hackathon focused on empowering underrepresented builders through mentorship and workshops.",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-10"
+    },
+    {
+      "id": "mlh-deltahacks-2027",
+      "title": "DeltaHacks 2027",
+      "platform": "MLH",
+      "organizer": "DeltaHacks (MLH 2027 Season)",
+      "status": "upcoming",
+      "mode": "In-Person",
+      "location": "Hamilton, Ontario, Canada",
+      "region": "North America",
+      "dates": "Jan 08 - Jan 10, 2027",
+      "timeLeft": "Starts Jan 8",
+      "daysLeft": 15,
+      "themes": [
+        "Social Good",
+        "Health",
+        "Machine Learning/AI"
+      ],
+      "level": "Intermediate",
+      "prizeText": "Sponsor & Category Prizes",
+      "prizeUsd": 0,
+      "hasCashPrize": false,
+      "participants": 0,
+      "featured": false,
+      "entryFee": "Free",
+      "url": "https://www.mlh.com/seasons/2027/events",
+      "thumbnail": null,
+      "verifiedLive": false,
+      "description": "Annual hackathon for change where teams solve real-world problems in health, sustainability, education, and accessibility.",
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-10"
     },
     {
       "id": "unstop-codesolstice-2026",
@@ -2333,13 +2553,15 @@
       "prizeText": "Certificates & Cash Prizes",
       "prizeUsd": 2500,
       "hasCashPrize": true,
-      "participants": 1400,
+      "participants": 0,
       "featured": true,
       "entryFee": "Free",
       "url": "https://unstop.com/hackathons/the-codesolstice-netaji-subhas-university-of-technology-nsut-delhi-1866438",
       "thumbnail": null,
       "verifiedLive": false,
-      "description": "Multi-round coding and product-building hackathon hosted by NSUT Delhi with Round 1 screening and top 30-40 teams advancing."
+      "description": "Multi-round coding and product-building hackathon hosted by NSUT Delhi with Round 1 screening and top 30-40 teams advancing.",
+      "startDate": "2026-12-15",
+      "endDate": "2027-01-02"
     },
     {
       "id": "unstop-asia-hackathon-2027",
@@ -2362,13 +2584,15 @@
       "prizeText": "Certificates & Recognition",
       "prizeUsd": 0,
       "hasCashPrize": false,
-      "participants": 2100,
+      "participants": 0,
       "featured": false,
       "entryFee": "Free",
       "url": "https://unstop.com/hackathons/asia-hackathon-2027-devharbour-1859609",
       "thumbnail": null,
       "verifiedLive": false,
-      "description": "One-day online sprint on Sunday, Jan 3, 2027 with same-day results and participation certificates. Totally free to enter."
+      "description": "One-day online sprint on Sunday, Jan 3, 2027 with same-day results and participation certificates. Totally free to enter.",
+      "startDate": "2026-12-13",
+      "endDate": "2027-01-03"
     },
     {
       "id": "unstop-loop-2-bvcoe",
@@ -2392,13 +2616,15 @@
       "prizeText": "National Prizes & Certificates",
       "prizeUsd": 3000,
       "hasCashPrize": true,
-      "participants": 1650,
+      "participants": 0,
       "featured": false,
       "entryFee": "Free",
       "url": "https://unstop.com/hackathons/loop-20-national-level-hackathon-bharati-vidyapeeth-college-of-engineering-bvcoe-navi-mumbai-1856859",
       "thumbnail": null,
       "verifiedLive": false,
-      "description": "National-level student hackathon for teams of 3–5 members focused on innovation, creativity, and real-world problem solving."
+      "description": "National-level student hackathon for teams of 3–5 members focused on innovation, creativity, and real-world problem solving.",
+      "startDate": "2026-12-14",
+      "endDate": "2027-01-15"
     },
     {
       "id": "unstop-hackthefuture-buildx",
@@ -2421,13 +2647,15 @@
       "prizeText": "Prizes & Certificates",
       "prizeUsd": 1500,
       "hasCashPrize": true,
-      "participants": 980,
+      "participants": 0,
       "featured": false,
       "entryFee": "Free",
       "url": "https://unstop.com/hackathons/hackthefuture-hackathon-buildx-1839918",
       "thumbnail": null,
       "verifiedLive": false,
-      "description": "Multi-stage online build challenge where teams ship core features, polish UX, and present final product improvements."
+      "description": "Multi-stage online build challenge where teams ship core features, polish UX, and present final product improvements.",
+      "startDate": "2026-12-20",
+      "endDate": "2027-01-03"
     },
     {
       "id": "dorahacks-visionpsy-2027",
@@ -2450,72 +2678,15 @@
       "prizeText": "Cash Prizes & Grants",
       "prizeUsd": 10000,
       "hasCashPrize": true,
-      "participants": 620,
+      "participants": 0,
       "featured": true,
       "entryFee": "Free",
       "url": "https://dorahacks.io/hackathon/visionpsy/detail",
       "thumbnail": null,
       "verifiedLive": false,
-      "description": "Build multimodal vision AI agents capable of perceiving and acting on real-world scenes. Judging planned Jan 18–19, 2027."
-    },
-    {
-      "id": "devfolio-community-hub-2027",
-      "title": "Devfolio Live & Upcoming Hackathons (35+ Events)",
-      "platform": "Devfolio",
-      "organizer": "Devfolio Community",
-      "status": "open",
-      "mode": "Hybrid",
-      "location": "India & Global (Online / In-Person)",
-      "region": "India / Asia",
-      "dates": "Rolling — Dec 2026 to Mar 2027",
-      "timeLeft": "Open Now",
-      "daysLeft": 14,
-      "themes": [
-        "Blockchain/Web3",
-        "Machine Learning/AI",
-        "Beginner Friendly",
-        "Open Ended"
-      ],
-      "level": "Beginner Friendly",
-      "prizeText": "Free Entry + Multiple Cash Bounties",
-      "prizeUsd": 25000,
-      "hasCashPrize": true,
-      "participants": 12000,
-      "featured": true,
-      "entryFee": "Free",
-      "url": "https://devfolio.co/hackathons",
-      "thumbnail": null,
-      "verifiedLive": false,
-      "description": "One-click applications to dozens of verified student, Web3, and community hackathons on Devfolio. Great for building a public portfolio."
-    },
-    {
-      "id": "global-hacknation-8th-ai",
-      "title": "Hack-Nation: 8th Global AI Hackathon",
-      "platform": "Devpost",
-      "organizer": "Hack-Nation",
-      "status": "upcoming",
-      "mode": "Hybrid",
-      "location": "Online & International Hubs",
-      "region": "Global",
-      "dates": "Jan 30 - Jan 31, 2027",
-      "timeLeft": "Starts Jan 30",
-      "daysLeft": 37,
-      "themes": [
-        "Machine Learning/AI",
-        "Open Ended",
-        "Social Good"
-      ],
-      "level": "Intermediate",
-      "prizeText": "Global Prizes & Hub Awards",
-      "prizeUsd": 15000,
-      "hasCashPrize": true,
-      "participants": 3200,
-      "featured": false,
-      "entryFee": "Free",
-      "url": "https://hackernoon.com/12-hackathons-worth-your-fall-and-winter",
-      "thumbnail": null,
-      "verifiedLive": false,
-      "description": "48-hour global AI hackathon combining remote worldwide participation with optional in-person hubs across major cities."
+      "description": "Build multimodal vision AI agents capable of perceiving and acting on real-world scenes. Judging planned Jan 18–19, 2027.",
+      "startDate": "2027-01-11",
+      "endDate": "2027-01-17"
     },
     {
       "id": "global-developerweek-2027",
@@ -2539,53 +2710,25 @@
       "prizeText": "Sponsor Challenges & Cash Prizes",
       "prizeUsd": 35000,
       "hasCashPrize": true,
-      "participants": 850,
+      "participants": 0,
       "featured": false,
       "entryFee": "Free",
       "url": "https://www.developerweek.com/hackathon/",
       "thumbnail": null,
       "verifiedLive": false,
-      "description": "Large challenge-driven hackathon co-located with DeveloperWeek 2027 featuring API sponsor tracks and 800+ builders."
-    },
-    {
-      "id": "global-ethchiangmai-2026",
-      "title": "ETHChiangmai & Longevity Hackathon 2026",
-      "platform": "DoraHacks",
-      "organizer": "ETHChiangmai Community",
-      "status": "open",
-      "mode": "In-Person",
-      "location": "Chiang Mai, Thailand",
-      "region": "India / Asia",
-      "dates": "Dec 26 - Dec 27, 2026",
-      "timeLeft": "2 days left",
-      "daysLeft": 2,
-      "themes": [
-        "Blockchain/Web3",
-        "Health",
-        "Social Good"
-      ],
-      "level": "Advanced",
-      "prizeText": "Web3 & Bio Grants",
-      "prizeUsd": 20000,
-      "hasCashPrize": true,
-      "participants": 350,
-      "featured": false,
-      "entryFee": "Free",
-      "url": "https://devhunt.org/hackathons",
-      "thumbnail": null,
-      "verifiedLive": false,
-      "description": "Closing-soon in-person hackathon uniting Web3 builders and longevity researchers in Chiang Mai."
+      "description": "Large challenge-driven hackathon co-located with DeveloperWeek 2027 featuring API sponsor tracks and 800+ builders.",
+      "endDate": "2027-02-28"
     }
   ],
   "meta": {
-    "total": 89,
+    "total": 88,
     "cached": false,
     "updatedAt": "2026-12-24T12:38:13.817Z",
     "sources": {
       "devpost": "live",
       "devpostCount": 78,
       "curated": "ok",
-      "curatedCount": 13
+      "curatedCount": 10
     }
   }
 }

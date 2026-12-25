@@ -22,13 +22,6 @@ export const MODULES = [
       te: 'కోడింగ్ అనుభవం లేదా? పర్వాలేదు! హ్యాకథాన్‌లో అసలు ఏమి జరుగుతుందో, బిగినర్స్ ఎలా గెలుస్తారో సున్నా నుండి నేర్చుకోండి.',
       ta: 'கோடிங் அனுபவம் இல்லையா? கவலைப்பட வேண்டாம்! ஹேக்கத்தானில் உண்மையில் என்ன நடக்கும் என்பதை பூஜ்ஜியத்திலிருந்து கற்றுக்கொள்ளுங்கள்.',
       bn: 'কোডিং অভিজ্ঞতা নেই? সমস্যা নেই! হ্যাকাথনে আসলে কী হয় এবং নতুনরা কীভাবে জেতে তা শিখুন।',
-      es: '¿Sin experiencia programando? No importa. Aprende qué pasa realmente en un hackathon y cómo ganan los principiantes.',
-      fr: 'Aucune expérience en code ? Pas de problème. Découvrez ce qui se passe vraiment lors d’un hackathon.',
-      de: 'Keine Programmiererfahrung? Kein Problem. Lerne, was bei einem Hackathon wirklich passiert.',
-      pt: 'Sem experiência em código? Sem problemas. Entenda o que acontece em um hackathon e como iniciantes vencem.',
-      zh: '零编程基础？完全没关系！了解黑客松到底是什么、打破常见误区，看看新手如何也能脱颖而出。',
-      ja: 'プログラミング未経験でも大丈夫！ハッカソンとは何か、初心者でも勝てる理由をゼロから解説します。',
-      ar: 'لا تملك خبرة في البرمجة؟ لا مشكلة! تعرّف على ما يحدث فعليًا في الهاكاثون وكيف يفوز المبتدئون.',
     },
     objectives: [
       'Understand the word "hackathon" = "hack" (creative building) + "marathon" (short sprint, usually 24–72 hours).',
@@ -81,9 +74,6 @@ DM me if you'd like to team up! 🚀`,
     summary: 'Master Devpost, MLH, Unstop, Devfolio, and DoraHacks — and learn how to decode eligibility, tracks, and judging rubrics.',
     summaryLocal: {
       hi: 'Devpost, MLH, Unstop, Devfolio और DoraHacks को समझें और नियम व जजिंग क्राइटेरिया पढ़ना सीखें।',
-      es: 'Domina Devpost, MLH, Unstop, Devfolio y DoraHacks, y aprende a leer reglas y rúbricas de evaluación.',
-      zh: '掌握 Devpost、MLH、Unstop、Devfolio 和 DoraHacks 五大平台，学会看懂比赛规则和评分标准。',
-      ar: 'تعرّف على منصات Devpost وMLH وUnstop وDevfolio وDoraHacks وكيفية قراءة القواعد ومعايير التحكيم.',
     },
     objectives: [
       'Know which platform matches your goal: Devpost (largest global public ecosystem), MLH (students & beginners), Unstop (India/early career), Devfolio (Web3 & community), DoraHacks (Web3/AI grants).',
@@ -143,9 +133,6 @@ Target Sponsor Track(s): _______________________`,
     summary: 'Prepare your laptop, browser, accounts, and free hosting BEFORE the clock starts so you never waste 6 hours installing tools.',
     summaryLocal: {
       hi: 'हैकथॉन शुरू होने से पहले अपना लैपटॉप, GitHub, VS Code, और फ्री होस्टिंग तैयार रखें ताकि समय बर्बाद न हो।',
-      es: 'Prepara tu entorno (VS Code, GitHub, Node/Python, despliegue gratuito) ANTES de que empiece el reloj.',
-      zh: '在比赛倒计时开始前准备好 VS Code、GitHub、Node/Python 和免费部署平台，避免浪费宝贵的开发时间。',
-      ar: 'جهّز بيئة العمل وحساباتك المجانية قبل بدء المؤقت حتى لا تضيع ساعات في التثبيت.',
     },
     objectives: [
       'Install your core toolkit: VS Code (or Cursor/OpenCode), Git, Node.js LTS, Python 3.x, and Postman/Thunder Client.',
@@ -208,9 +195,6 @@ __pycache__/
     summary: 'Solo vs. Team? Learn the Hacker-Hipster-Hustler formula and how to divide work so nobody blocks anyone else.',
     summaryLocal: {
       hi: 'अकेले खेलें या टीम बनाएं? जानें जीतने वाली टीम में कौन-से रोल होते हैं और काम कैसे बाँटें।',
-      es: '¿Solo o en equipo? Aprende la fórmula Hacker-Hipster-Hustler y cómo dividir tareas sin bloqueos.',
-      zh: '单打独斗还是组队？掌握经典的“黑客+设计师+演讲者”黄金组合与高效分工法则。',
-      ar: 'فردي أم ضمن فريق؟ تعرّف على الأدوار الأساسية وتقسيم المهام دون تضارب.',
     },
     objectives: [
       'Understand the **Golden Trio** of winning hackathon teams: **Hacker** (frontend/backend/AI builder), **Hipster** (UI/UX designer & product flow), **Hustler** (problem research, pitch deck, demo video, Devpost writeup).',
@@ -267,9 +251,6 @@ Primary Channel: Discord / WhatsApp / Slack`,
     summary: 'Stop building generic "AI chatbot #948." Learn how repeat winners uncover sharp, memorable, judge-stopping ideas.',
     summaryLocal: {
       hi: 'सामान्य AI चैटबॉट की जगह ऐसा यूनिक और असरदार आइडिया कैसे ढूँढें जो जज को तुरंत पसंद आए।',
-      es: 'Deja de construir "otro chatbot genérico". Descubre cómo encontrar ideas memorables que impacten a los jueces.',
-      zh: '告别千篇一律的“又一个聊天机器人”，学会挖掘让评委眼前一亮的真实痛点与创意。',
-      ar: 'توقف عن بناء أفكار مكررة! تعلّم كيف تجد فكرة مبتكرة ومقنعة تبهر الحكّام.',
     },
     objectives: [
       'Start from a **painful, specific problem** — never from "let’s just slap AI onto something."',
@@ -323,9 +304,6 @@ TOTAL: ___ / 20  (Aim for 16+ before locking!)`,
     summary: 'Win the clock! Cut 70% of features ruthlessly so your ONE core "good path" works flawlessly on stage.',
     summaryLocal: {
       hi: 'समय जीतना सीखें! 70% एक्स्ट्रा फीचर हटाएं और 24/48 घंटे का परफेक्ट टाइमलाइन बनाएं।',
-      es: 'Domina el reloj: recorta el 70% de funciones para que el flujo principal funcione perfecto en la demo.',
-      zh: '学会掌控时间！果断砍掉 70% 非核心功能，让最惊艳的主流程在演示时稳如磐石。',
-      ar: 'أتقن إدارة الوقت وركّز على النموذج الأولي MVP لتقديم عرض خالٍ من الأعطال.',
     },
     objectives: [
       'Separate **P0 (Must-have for the 90-second demo)** from **P1 (Nice polish)** and **P2 (Cut it! Mention as "Future Roadmap" on your last slide)**.',
@@ -378,9 +356,6 @@ Hours 22–24 : Final sanity check on incognito browser + rehearsed 3-min pitch`
     summary: 'Pick fast, reliable, zero-setup tools for Web, AI/LLM, Mobile, Web3, Hardware, and No-Code builds.',
     summaryLocal: {
       hi: 'Web, AI, Mobile, Web3 और No-Code के लिए सबसे तेज़ और फ्री टेक स्टैक व API चुनें।',
-      es: 'Elige los stacks más rápidos y gratuitos para Web, AI, Mobile, Web3 y No-Code.',
-      zh: '为 Web、AI/LLM、移动端、Web3 和无代码项目选择最快最可靠的免费技术栈与 API。',
-      ar: 'اختر أسرع التقنيات وواجهات البرمجة المجانية لمشروعك في الويب والذكاء الاصطناعي والموبايل.',
     },
     objectives: [
       'Choose speed-to-demo over "resume-driven complexity" (monolith > microservices at a hackathon!).',
@@ -435,9 +410,6 @@ Voice AI        | Web Speech / Live | Twilio / ElevenLabs + LLM | Railway / Rend
     summary: 'Build 5× faster using modern AI coding assistants, structured prompting, RAG, and human-in-the-loop verification.',
     summaryLocal: {
       hi: 'AI कोडिंग एजेंट और सही प्रॉम्प्टिंग से 5 गुना तेज़ी से प्रोजेक्ट बनाना सीखें।',
-      es: 'Construye 5× más rápido usando agentes IA, prompts estructurados y flujos modernos de prototipado.',
-      zh: '利用现代 AI 编程助手、结构化提示词和智能体工作流，将开发速度提升 5 倍。',
-      ar: 'ابنِ مشروعك بسرعة مضاعفة 5 مرات باستخدام مساعدي البرمجة بالذكاء الاصطناعي.',
     },
     objectives: [
       'Write crisp, structured **Spec Prompts** instead of vague one-liners ("build me an app").',
@@ -490,9 +462,6 @@ Keep code modular, handle API errors gracefully, and never hardcode fake secrets
     summary: 'Collaborate cleanly without terrifying merge conflicts deleting half your app at 3 AM.',
     summaryLocal: {
       hi: 'रात 3 बजे merge conflict से बचने के लिए आसान और सेफ Git वर्कफ़्लो सीखें।',
-      es: 'Colabora sin conflictos de merge que rompan tu app a las 3 AM.',
-      zh: '掌握零冲突的团队 Git 协作流，再也不用担心凌晨 3 点代码合并爆炸。',
-      ar: 'تعاون مع فريقك عبر Git بدون تعارضات تحذف عملكم في اللحظة الأخيرة.',
     },
     objectives: [
       'Use simple feature branches: `feat/ui-home`, `feat/api-ai`, `feat/pitch-readme` — merge into `main` every 2–3 hours.',
@@ -568,9 +537,6 @@ npm install && npm start
     summary: 'A working URL + crisp 2-minute video + clear writeup turns a good project into a finalist.',
     summaryLocal: {
       hi: 'लाइव URL, 2-मिनट का बेहतरीन डेमो वीडियो और परफेक्ट सबमिशन फॉर्म तैयार करना सीखें।',
-      es: 'Una URL en vivo + un video de 2 minutos + una buena entrega convierten tu proyecto en finalista.',
-      zh: '一个稳定可用的线上地址 + 清晰的 2 分钟演示视频 + 完整的提交文档，是将好项目送入决赛的关键。',
-      ar: 'رابط مباشر يعمل + فيديو عرض احترافي لمدة دقيقتين = مشروع جاهز للتأهل للنهائيات.',
     },
     objectives: [
       'Test your deployed app in an **Incognito / Private browser window** AND on mobile before submitting.',
@@ -621,9 +587,6 @@ npm install && npm start
     summary: 'Think like a tired judge who has to review 40 projects in 2 hours. Learn what actually moves projects to the top.',
     summaryLocal: {
       hi: 'जजों के दिमाग से सोचें! जानें 40 प्रोजेक्ट्स में से टॉप 10 कैसे चुने जाते हैं और हर स्कोर क्राइटेरिया।',
-      es: 'Piensa como un juez que revisa 40 proyectos en 2 horas. Descubre qué te lleva realmente al podio.',
-      zh: '站在评委视角思考：面对 2 小时评审 40 个项目的疲惫评委，到底什么样的作品能拿到高分？',
-      ar: 'فكّر بعقلية المحكّم الذي يراجع 40 مشروعًا! تعلّم ما الذي يرفع تقييم مشروعك فعلًا.',
     },
     objectives: [
       'Master the **4 Universal Pillars of Judging**: (1) **Problem Fit & Impact**, (2) **Innovation / Originality**, (3) **Technical Execution & Feasibility**, (4) **UX / Design & Demo Clarity**.',
@@ -675,9 +638,6 @@ Example:
     summary: 'Master the exact 7-slide winning deck structure, live demo choreography, vocal pacing, and tough judge questions.',
     summaryLocal: {
       hi: '3-मिनट की जीतने वाली पिच, 7-स्लाइड डेक स्ट्रक्चर और जजों के मुश्किल सवालों के जवाब देने की कला।',
-      es: 'Domina la estructura ganadora de 3 minutos, el deck de 7 diapositivas y cómo responder preguntas difíciles.',
-      zh: '掌握冠军级 3 分钟路演结构、7 页 PPT 黄金模板以及评委犀利问答的应对技巧。',
-      ar: 'أتقن عرض الـ 3 دقائق الفائز وهيكل الشرائح السبع وطريقة الإجابة على أسئلة الحكّام الصعبة.',
     },
     objectives: [
       'Structure your **3-Minute Winning Pitch** using the **7-Slide Arc**: Title → Problem → Why Now → Live Demo → Tech/Secret Sauce → Impact/Validation → Future & Team.',
@@ -729,9 +689,6 @@ Slide 7 (10s): WHAT'S NEXT & TEAM — Bold roadmap + close with confidence!`,
     summary: 'How repeat hackathon winners strategically stack sponsor bounties, target niche tracks, and win cash consistently.',
     summaryLocal: {
       hi: 'लगातार हैकथॉन जीतने वालों के एडवांस सीक्रेट: स्पॉन्सर ट्रैक स्टैकिंग, नीच कैटेगरी और प्राइज रणनीति।',
-      es: 'Cómo los ganadores recurrentes combinan premios de patrocinadores y nichos estratégicos.',
-      zh: '连续夺冠的资深黑客秘密：如何策略性叠加赞助商赛道奖金，大幅提高获奖概率。',
-      ar: 'استراتيجيات الفائزين المحترفين: دمج جوائز الرعاة واختيار المسارات الأقل ازدحامًا.',
     },
     objectives: [
       'Master **Sponsor Track Stacking**: Build ONE cohesive product that genuinely solves a real problem while cleanly integrating 1–2 sponsor APIs so you qualify for BOTH the Grand Prize AND Best Use of [Sponsor] bounties!',
@@ -787,9 +744,6 @@ Equal split (100% / team size)? [ ] Yes  [ ] Custom: ___________`,
     summary: 'Most teams abandon their project Sunday night. Turn yours into LinkedIn/X traction, internships, grants, or a real product.',
     summaryLocal: {
       hi: 'हैकथॉन के बाद अपने प्रोजेक्ट को लिंक्डइन पोर्टफोलियो, इंटर्नशिप, ग्रांट या असली स्टार्टअप में बदलें।',
-      es: 'Convierte tu demo del fin de semana en tracción, entrevistas, becas o un startup real.',
-      zh: '大多数团队在比赛结束就放弃了项目。学会把周末 Demo 变成实习机会、资助金或真正的产品。',
-      ar: 'حوّل مشروعك بعد الهاكاثون إلى فرص عمل أو منح أو شركة ناشئة حقيقية.',
     },
     objectives: [
       'Publish a compelling **Post-Hackathon Build Story** on LinkedIn, X/Twitter, Dev.to, or Medium within 48 hours (tag the organizers & sponsors — they LOVE amplifying hackers!).',
@@ -836,6 +790,14 @@ Demo video (2 min): [URL]
     },
   },
 ];
+
+// Spread the correct answers evenly across A–D
+MODULES.forEach((m, i) => {
+  const { options, answer } = m.quiz;
+  const target = [2, 0, 3, 1][i % 4] % options.length;
+  [options[answer], options[target]] = [options[target], options[answer]];
+  m.quiz.answer = target;
+});
 
 export function getLevelInfo(levelId) {
   return LEVELS.find((l) => l.id === levelId) || LEVELS[0];

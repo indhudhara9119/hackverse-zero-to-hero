@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hackverse-v2';
+const CACHE_NAME = 'hackverse-v3';
 const STATIC_ASSETS = [
   './',
   './index.html',

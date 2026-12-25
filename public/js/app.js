@@ -7,6 +7,7 @@ import {
   extractUniqueThemes,
   filterAndSortHackathons,
   countActiveFilters,
+  refreshDates,
 } from './hackathons.js';
 import { SUBMISSION_CHECKLIST, STACK_FINDER, FREE_APIS, generateTimeline } from './tools.js';
 
@@ -28,11 +29,13 @@ const defaultState = {
   stackFilter: 'All',
   filters: { ...DEFAULT_FILTERS },
   messages: [],
+  drafts: {},
+  filtersOpen: false,
   llmConfig: {
     enabled: false,
     provider: 'gemini',
     apiKey: '',
-    model: 'gemini-2.0-flash',
+    model: 'gemini-3.6-flash',
     endpoint: '',
   },
   perms: {
@@ -48,9 +51,17 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(defaultState);
     const parsed = JSON.parse(raw);
+    if (parsed.llmConfig?.model?.startsWith('gemini-2.0')) parsed.llmConfig.model = 'gemini-3.6-flash';
+    // Quiz options were reordered, so old picks no longer match
+    if (parsed.quizVersion !== 2) parsed.quizAnswers = {};
+    if (parsed.lang && !LANGUAGES.some((l) => l.code === parsed.lang)) {
+      parsed.lang = 'en';
+      parsed.messages = [];
+    }
     return {
       ...structuredClone(defaultState),
       ...parsed,
+      quizVersion: 2,
       filters: { ...DEFAULT_FILTERS, ...(parsed.filters || {}) },
       llmConfig: { ...defaultState.llmConfig, ...(parsed.llmConfig || {}) },
       perms: { ...defaultState.perms, ...(parsed.perms || {}) },
@@ -555,6 +566,8 @@ function renderAcademy() {
   el.querySelectorAll('[data-level]').forEach((btn) =>
     btn.addEventListener('click', () => {
       state.academyLevel = btn.dataset.level;
+      const first = MODULES.find((m) => m.level === state.academyLevel);
+      if (first) state.activeModuleId = first.id;
       saveState();
       renderAcademy();
     })
@@ -564,6 +577,7 @@ function renderAcademy() {
       state.activeModuleId = btn.dataset.mod;
       saveState();
       renderAcademy();
+      if (window.innerWidth <= 1080) el.querySelector('.lesson-reader')?.scrollIntoView({ block: 'start' });
     })
   );
   el.querySelector('#copyTemplateBtn')?.addEventListener('click', () => copyText(active.template));
@@ -648,7 +662,9 @@ function renderHackathons() {
         <button class="chip ${f.level === 'Beginner Friendly' ? 'active' : ''}" id="fBeginnerToggle">🌱 Beginner Friendly</button>
       </div>
 
-      <div class="filters-grid">
+      <button class="chip filters-toggle" id="fMoreToggle" aria-expanded="${state.filtersOpen}">⚙️ ${esc(t(state.lang, 'filtersBtn'))}${activeCount ? ` (${activeCount})` : ''}</button>
+
+      <div class="filters-grid ${state.filtersOpen ? 'open' : ''}">
         <div class="filter-field">
           <label>${esc(t(state.lang, 'filterPlatform'))}</label>
           <select id="fPlatform">
@@ -710,7 +726,7 @@ function renderHackathons() {
         <div class="filter-field">
           <label>${esc(t(state.lang, 'filterRegion'))}</label>
           <select id="fRegion">
-            ${['all', 'Global', 'India / Asia', 'North America', 'Europe']
+            ${['all', 'Global', 'India / Asia', 'North America', 'Europe', 'Other']
               .map((v) => `<option value="${v}" ${f.region === v ? 'selected' : ''}>${v === 'all' ? 'All Regions' : v}</option>`)
               .join('')}
           </select>
@@ -835,6 +851,11 @@ function renderHackathons() {
     }, 180);
   });
 
+  el.querySelector('#fMoreToggle')?.addEventListener('click', () => {
+    state.filtersOpen = !state.filtersOpen;
+    saveState();
+    renderHackathons();
+  });
   el.querySelector('#fPlatform')?.addEventListener('change', (e) => updateFilter('platform', e.target.value));
   el.querySelector('#fStatus')?.addEventListener('change', (e) => updateFilter('status', e.target.value));
   el.querySelector('#fMode')?.addEventListener('change', (e) => updateFilter('mode', e.target.value));
@@ -1377,6 +1398,18 @@ function renderToolkit() {
     renderToolkit();
   });
 
+  // Remember what the user typed
+  const drafted = el.querySelectorAll('#ideaName,#ideaUser,#ideaDemo,#scImpact,#scWow,#scFeas,#scClarity,#psName,#psProblem,#psSolution');
+  drafted.forEach((inp) => {
+    if (state.drafts[inp.id] !== undefined) inp.value = state.drafts[inp.id];
+    inp.addEventListener('input', () => {
+      state.drafts[inp.id] = inp.value;
+      saveState();
+    });
+  });
+  const out0 = el.querySelector('#pitchScriptOut');
+  if (out0 && state.drafts.pitchScript) out0.textContent = state.drafts.pitchScript;
+
   // Idea Validator dynamic score
   const updateIdeaScore = () => {
     const ids = ['scImpact', 'scWow', 'scFeas', 'scClarity'];
@@ -1411,6 +1444,7 @@ function renderToolkit() {
   ['scImpact', 'scWow', 'scFeas', 'scClarity'].forEach((id) =>
     el.querySelector(`#${id}`)?.addEventListener('input', updateIdeaScore)
   );
+  if (el.querySelector('#scImpact')) updateIdeaScore();
   el.querySelector('#askMentorIdeaBtn')?.addEventListener('click', () => {
     const name = el.querySelector('#ideaName')?.value || 'My Project';
     const user = el.querySelector('#ideaUser')?.value || 'target users';
@@ -1431,7 +1465,7 @@ function renderToolkit() {
     if (pitchTimer.running) {
       clearInterval(pitchTimer.intervalId);
       pitchTimer.running = false;
-      renderToolkit();
+      el.querySelector('#timerStartBtn').textContent = '▶ Start';
     } else {
       pitchTimer.running = true;
       pitchTimer.intervalId = setInterval(() => {
@@ -1443,10 +1477,11 @@ function renderToolkit() {
           clearInterval(pitchTimer.intervalId);
           pitchTimer.running = false;
           showToast('⏰ Time is up! Great rehearsal!', 'warning');
-          renderToolkit();
+          const b = document.getElementById('timerStartBtn');
+          if (b) b.textContent = '▶ Start';
         }
       }, 1000);
-      renderToolkit();
+      el.querySelector('#timerStartBtn').textContent = '⏸ Pause';
     }
   });
   el.querySelector('#timerReset3Btn')?.addEventListener('click', () => setTimerSec(180));
@@ -1459,6 +1494,8 @@ function renderToolkit() {
     const script = `[0:00–0:25] HOOK & PROBLEM\n"Hi judges! Today, ${prob} — costing real people time and trust."\n\n[0:25–0:40] SOLUTION\n"That's why we built ${name}: ${sol}."\n\n[0:40–1:55] LIVE DEMO\n"Let me show you live in 1 click..." (Walk through trigger → magic moment → result!)\n\n[1:55–2:20] TECH & ARCHITECTURE\n"Under the hood, we connected [UI] + [Backend/AI] + [Sponsor API] for speed and reliability."\n\n[2:20–2:45] IMPACT & CLOSE\n"In testing, this works end-to-end today. Next, we'll expand to real users. I'm [Name] — thank you, we'd love your questions!"`;
     const out = el.querySelector('#pitchScriptOut');
     if (out) out.textContent = script;
+    state.drafts.pitchScript = script;
+    saveState();
     copyText(script, 'Pitch script generated & copied!');
   });
 }
@@ -1562,7 +1599,7 @@ function renderPermissions() {
             <option value="custom" ${state.llmConfig.provider === 'custom' ? 'selected' : ''}>Custom OpenAI-Compatible URL</option>
           </select>
           <label style="font-size:12px;font-weight:600">Model Name (optional)</label>
-          <input class="form-input" id="llmModel" value="${esc(state.llmConfig.model)}" placeholder="gemini-2.0-flash / gpt-4o-mini / llama-3.3-70b-versatile" style="margin:4px 0 12px" />
+          <input class="form-input" id="llmModel" value="${esc(state.llmConfig.model)}" placeholder="gemini-3.6-flash / gpt-4o-mini / llama-3.3-70b-versatile" style="margin:4px 0 12px" />
         </div>
         <div>
           <label style="font-size:12px;font-weight:600">API Key (stored locally in your browser only)</label>
@@ -1695,7 +1732,7 @@ async function loadHackathonsFromServer(force = false) {
   try {
     const res = await fetchLiveHackathons(force);
     liveData = {
-      hackathons: Array.isArray(res.hackathons) ? res.hackathons : [],
+      hackathons: refreshDates(Array.isArray(res.hackathons) ? res.hackathons : []),
       meta: res.meta || null,
       loading: false,
       error: null,

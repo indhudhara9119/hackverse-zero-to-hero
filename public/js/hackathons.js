@@ -12,6 +12,24 @@ export const DEFAULT_FILTERS = {
   sort: 'featured',
 };
 
+// Recalculate status and countdown from real dates, and drop finished events
+export function refreshDates(list, now = new Date()) {
+  const day = 86400000;
+  const at = (iso, end) => new Date(`${iso}T${end ? '23:59:59' : '00:00:00'}`);
+  const plural = (n) => `${n} day${n === 1 ? '' : 's'}`;
+  return list
+    .filter((h) => !h.endDate || at(h.endDate, true) >= now)
+    .map((h) => {
+      if (!h.endDate) return h;
+      const upcoming = h.startDate && at(h.startDate) > now;
+      const daysLeft = upcoming
+        ? Math.ceil((at(h.startDate) - now) / day)
+        : Math.floor((at(h.endDate, true) - now) / day);
+      const timeLeft = upcoming ? `Starts in ${plural(daysLeft)}` : daysLeft === 0 ? 'Ends today' : `${plural(daysLeft)} left`;
+      return { ...h, status: upcoming ? 'upcoming' : 'open', daysLeft, timeLeft };
+    });
+}
+
 export async function fetchLiveHackathons(forceRefresh = false) {
   const apiUrl = forceRefresh ? './api/hackathons?refresh=1' : './api/hackathons';
   try {
