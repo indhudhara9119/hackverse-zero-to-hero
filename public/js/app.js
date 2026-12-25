@@ -1783,80 +1783,84 @@ async function loadHackathonsFromServer(force = false) {
 
 /* ================= INIT ================= */
 function init() {
-  applyTheme();
-  populateLanguageSelects();
-  applyLanguageToDOM(state.lang);
-
-  // Navigation buttons
-  document.querySelectorAll('.nav-item').forEach((btn) =>
-    btn.addEventListener('click', () => switchView(btn.dataset.view))
-  );
-  document.getElementById('mobileMenuBtn')?.addEventListener('click', () =>
-    document.getElementById('sidebar').classList.add('open')
-  );
-  document.getElementById('mobileCloseBtn')?.addEventListener('click', () =>
-    document.getElementById('sidebar').classList.remove('open')
-  );
-  document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
-    state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    saveState();
+  try {
     applyTheme();
-  });
-  document.getElementById('sidebarLangSelect')?.addEventListener('change', (e) => setLanguage(e.target.value));
-  document.getElementById('topbarLangSelect')?.addEventListener('change', (e) => setLanguage(e.target.value));
-  document.getElementById('openOnboardingBtn')?.addEventListener('click', openOnboardingModal);
-  document.getElementById('permPillBtn')?.addEventListener('click', () => switchView('permissions'));
-  document.getElementById('quickAskBtn')?.addEventListener('click', () => switchView('mentor'));
-  document.getElementById('fabMentor')?.addEventListener('click', () => switchView('mentor'));
+    populateLanguageSelects();
+    applyLanguageToDOM(state.lang);
 
-  // Global search bar routes directly into Live Hackathons filter or Mentor
-  document.getElementById('globalSearchInput')?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const val = e.target.value.trim();
-      if (!val) return;
-      if (val.endsWith('?') || /^(how|what|why|teach|explain|help|give|build|write)/i.test(val)) {
-        sendQuickMentorPrompt(val);
-      } else {
-        state.filters.search = val;
-        saveState();
-        switchView('hackathons');
+    // Navigation buttons
+    document.querySelectorAll('.nav-item').forEach((btn) =>
+      btn.addEventListener('click', () => switchView(btn.dataset.view))
+    );
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () =>
+      document.getElementById('sidebar').classList.add('open')
+    );
+    document.getElementById('mobileCloseBtn')?.addEventListener('click', () =>
+      document.getElementById('sidebar').classList.remove('open')
+    );
+    document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+    document.getElementById('sidebarLangSelect')?.addEventListener('change', (e) => setLanguage(e.target.value));
+    document.getElementById('topbarLangSelect')?.addEventListener('change', (e) => setLanguage(e.target.value));
+    document.getElementById('openOnboardingBtn')?.addEventListener('click', openOnboardingModal);
+    document.getElementById('permPillBtn')?.addEventListener('click', () => switchView('permissions'));
+    document.getElementById('quickAskBtn')?.addEventListener('click', () => switchView('mentor'));
+    document.getElementById('fabMentor')?.addEventListener('click', () => switchView('mentor'));
+
+    // Global search bar routes directly into Live Hackathons filter or Mentor
+    document.getElementById('globalSearchInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const val = e.target.value.trim();
+        if (!val) return;
+        if (val.endsWith('?') || /^(how|what|why|teach|explain|help|give|build|write)/i.test(val)) {
+          sendQuickMentorPrompt(val);
+        } else {
+          state.filters.search = val;
+          saveState();
+          switchView('hackathons');
+        }
+        e.target.value = '';
       }
-      e.target.value = '';
+    });
+
+    // Ctrl+K / Cmd+K focus search
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('globalSearchInput')?.focus();
+      }
+    });
+
+    if (!state.messages.length) {
+      state.messages = [getWelcomeMessage(state.lang)];
     }
-  });
 
-  // Ctrl+K / Cmd+K focus search
-  window.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      document.getElementById('globalSearchInput')?.focus();
-    }
-  });
-
-  if (!state.messages.length) {
-    state.messages = [getWelcomeMessage(state.lang)];
-  }
-
-  switchView(state.view || 'home');
-  // Hash link support: initialize from hash and listen for changes
-  const hash = window.location.hash.slice(1) || 'home';
-  state.view = hash;
-  saveState();
-  switchView(hash, true); // skipHash because we're setting state from hash
-  window.addEventListener('hashchange', () => {
+    switchView(state.view || 'home');
+    // Hash link support: initialize from hash and listen for changes
     const hash = window.location.hash.slice(1) || 'home';
     state.view = hash;
     saveState();
-    switchView(hash);
-  });
-  if (!state.onboarded) {
-    openOnboardingModal();
-  }
-  loadHackathonsFromServer(false);
+    switchView(hash, true); // skipHash because we're setting state from hash
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.slice(1) || 'home';
+      state.view = hash;
+      saveState();
+      switchView(hash);
+    });
+    if (!state.onboarded) {
+      openOnboardingModal();
+    }
+    loadHackathonsFromServer(false);
 
-  // Register Service Worker for offline/PWA desktop install support
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    // Register Service Worker for offline/PWA desktop install support
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  } catch (err) {
+    console.error('HackVerse init error:', err);
   }
 }
 
