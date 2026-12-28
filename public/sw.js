@@ -1,13 +1,13 @@
-const CACHE_NAME = 'hackverse-v6';
+const CACHE_NAME = 'hackverse-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',
-  './styles.css',
+  './styles.css?v=7',
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
   './manifest.json',
-  './js/app.js',
+  './js/app.js?v=7',
   './js/auth.js',
   './js/icons.js',
   './js/i18n.js',
