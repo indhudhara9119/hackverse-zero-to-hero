@@ -10,6 +10,25 @@ import {
   refreshDates,
 } from './hackathons.js';
 import { SUBMISSION_CHECKLIST, STACK_FINDER, FREE_APIS, generateTimeline } from './tools.js';
+import { ICONS } from './icons.js';
+import {
+  INTRO_QUOTES,
+  PROVIDERS,
+  loadAuthConfig,
+  saveAuthConfig,
+  isSupabaseConfigured,
+  loadSession,
+  getInitials,
+  signUpWithEmail,
+  signInWithEmail,
+  startLiveSupabaseOAuth,
+  checkOAuthRedirectCallback,
+  signInWithOAuthLocal,
+  updateProfile,
+  toggleProviderConnection,
+  signOut,
+  evaluatePasswordStrength,
+} from './auth.js';
 
 const STORAGE_KEY = 'hackverse_state_v1';
 
@@ -17,6 +36,10 @@ const defaultState = {
   lang: 'en',
   onboarded: false,
   theme: 'dark',
+  accent: 'cobalt',
+  reduceMotion: false,
+  splashSeen: false,
+  settingsTab: 'profile',
   view: 'home',
   completedModules: [],
   quizAnswers: {},
@@ -72,6 +95,7 @@ function loadState() {
 }
 
 let state = loadState();
+let currentUser = checkOAuthRedirectCallback() || loadSession();
 let liveData = { hackathons: [], meta: null, loading: true, error: null };
 let pitchTimer = { seconds: 180, running: false, intervalId: null };
 let speechRec = null;
@@ -210,9 +234,40 @@ function updateSidebarStats() {
 }
 
 function applyTheme() {
-  document.documentElement.setAttribute('data-theme', state.theme);
+  document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+  document.documentElement.setAttribute('data-accent', state.accent || 'cobalt');
+  document.documentElement.setAttribute('data-reduce-motion', state.reduceMotion ? 'true' : 'false');
   const btn = document.getElementById('themeToggleBtn');
-  btn.textContent = state.theme === 'dark' ? '🌙' : '☀️';
+  if (btn) btn.innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
+}
+
+function syncAccountUI() {
+  const avatarEl = document.getElementById('sidebarAvatar');
+  const nameEl = document.getElementById('sidebarUserName');
+  const subEl = document.getElementById('sidebarUserSub');
+  const topBtn = document.getElementById('topbarAuthBtn');
+
+  if (currentUser) {
+    if (avatarEl) {
+      avatarEl.innerHTML = currentUser.avatarUrl
+        ? `<img src="${esc(currentUser.avatarUrl)}" alt="${esc(currentUser.name)}" />`
+        : esc(getInitials(currentUser.name, currentUser.email));
+    }
+    if (nameEl) nameEl.textContent = currentUser.name;
+    if (subEl) subEl.textContent = currentUser.email;
+    if (topBtn) {
+      topBtn.textContent = currentUser.name.split(' ')[0];
+      topBtn.title = `Signed in as ${currentUser.email}`;
+    }
+  } else {
+    if (avatarEl) avatarEl.textContent = 'G';
+    if (nameEl) nameEl.textContent = 'Guest Builder';
+    if (subEl) subEl.textContent = 'Sign in to sync profile';
+    if (topBtn) {
+      topBtn.textContent = 'Sign in';
+      topBtn.title = 'Sign in or create an account';
+    }
+  }
 }
 
 function switchView(viewName, skipHash = false) {
@@ -224,8 +279,8 @@ function switchView(viewName, skipHash = false) {
   document.querySelectorAll('.nav-item').forEach((b) => {
     b.classList.toggle('active', b.dataset.view === viewName);
   });
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('fabMentor').classList.toggle('hidden', viewName === 'mentor');
+  document.getElementById('sidebar')?.classList.remove('open');
+  document.getElementById('fabMentor')?.classList.toggle('hidden', viewName === 'mentor');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (!skipHash) {
     window.location.hash = viewName;
@@ -1531,120 +1586,689 @@ function renderToolkit() {
   }
 }
 
-/* ================= PERMISSIONS & SETTINGS VIEW ================= */
+/* ================= ANIMATED WELCOME SPLASH ================= */
+let splashRaf = null;
+let splashQuoteTimer = null;
+let splashQuoteIndex = 0;
+
+function startSplashCanvas() {
+  const canvas = document.getElementById('splashCanvas');
+  if (!canvas || state.reduceMotion || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const resize = () => {
+    canvas.width = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+    canvas.height = window.innerHeight * Math.min(window.devicePixelRatio || 1, 2);
+    ctx.setTransform(Math.min(window.devicePixelRatio || 1, 2), 0, 0, Math.min(window.devicePixelRatio || 1, 2), 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const count = Math.min(58, Math.floor((window.innerWidth * window.innerHeight) / 22000));
+  const nodes = Array.from({ length: count }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    vx: (Math.random() - 0.5) * 0.28,
+    vy: (Math.random() - 0.5) * 0.28,
+    r: 1.2 + Math.random() * 1.4,
+  }));
+
+  const draw = () => {
+    const splash = document.getElementById('welcomeSplash');
+    if (!splash || splash.classList.contains('hidden')) {
+      window.removeEventListener('resize', resize);
+      return;
+    }
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle dot grid backdrop
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+    const step = 48;
+    for (let x = 24; x < w; x += step) {
+      for (let y = 24; y < h; y += step) {
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+
+    // Moving constellation nodes & hairlines
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 145) {
+          ctx.strokeStyle = `rgba(96, 165, 250, ${(1 - dist / 145) * 0.22})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = 'rgba(147, 197, 253, 0.55)';
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    splashRaf = requestAnimationFrame(draw);
+  };
+  cancelAnimationFrame(splashRaf);
+  splashRaf = requestAnimationFrame(draw);
+}
+
+function paintSplashQuote(idx) {
+  const q = INTRO_QUOTES[idx % INTRO_QUOTES.length];
+  const textEl = document.getElementById('splashQuoteText');
+  const authEl = document.getElementById('splashQuoteAuthor');
+  const roleEl = document.getElementById('splashQuoteRole');
+  const fillEl = document.getElementById('splashQuoteFill');
+  if (!textEl || !authEl || !roleEl) return;
+
+  textEl.classList.add('fade');
+  textEl.parentElement?.querySelector('.splash-quote-meta')?.classList.add('fade');
+
+  setTimeout(() => {
+    textEl.textContent = `“${q.text}”`;
+    authEl.textContent = q.author;
+    roleEl.textContent = q.role;
+    textEl.classList.remove('fade');
+    textEl.parentElement?.querySelector('.splash-quote-meta')?.classList.remove('fade');
+  }, 240);
+
+  if (fillEl) {
+    fillEl.style.transition = 'none';
+    fillEl.style.width = '0%';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        fillEl.style.transition = 'width 5.4s linear';
+        fillEl.style.width = '100%';
+      });
+    });
+  }
+}
+
+function openSplashScreen() {
+  const splash = document.getElementById('welcomeSplash');
+  if (!splash) return;
+  splash.classList.remove('hidden', 'exiting');
+  splashQuoteIndex = Math.floor(Math.random() * INTRO_QUOTES.length);
+  paintSplashQuote(splashQuoteIndex);
+  clearInterval(splashQuoteTimer);
+  splashQuoteTimer = setInterval(() => {
+    splashQuoteIndex = (splashQuoteIndex + 1) % INTRO_QUOTES.length;
+    paintSplashQuote(splashQuoteIndex);
+  }, 5600);
+  startSplashCanvas();
+}
+
+function closeSplashScreen(openAuthAfter = false) {
+  const splash = document.getElementById('welcomeSplash');
+  if (!splash || splash.classList.contains('hidden')) return;
+  state.splashSeen = true;
+  saveState();
+  clearInterval(splashQuoteTimer);
+  cancelAnimationFrame(splashRaf);
+  splash.classList.add('exiting');
+  setTimeout(() => {
+    splash.classList.add('hidden');
+    splash.classList.remove('exiting');
+    if (openAuthAfter) openAuthModal('signin');
+  }, 420);
+}
+
+/* ================= AUTH MODAL ================= */
+let authTabMode = 'signin';
+let pendingOAuthProvider = null;
+
+function openAuthModal(tab = 'signin') {
+  const modal = document.getElementById('authModal');
+  if (!modal) return;
+  authTabMode = tab;
+  pendingOAuthProvider = null;
+  document.getElementById('authMainStep')?.classList.remove('hidden');
+  document.getElementById('authOAuthStep')?.classList.add('hidden');
+  document.getElementById('authErrorBox')?.classList.add('hidden');
+  document.getElementById('oauthErrorBox')?.classList.add('hidden');
+
+  const badge = document.getElementById('authModeBadge');
+  if (badge) {
+    const live = isSupabaseConfigured();
+    badge.textContent = live ? 'Live Supabase OAuth' : 'Local Demo Auth';
+    badge.classList.toggle('live', live);
+  }
+  syncAuthTabUI();
+  modal.classList.remove('hidden');
+}
+
+function closeAuthModal() {
+  document.getElementById('authModal')?.classList.add('hidden');
+}
+
+function syncAuthTabUI() {
+  const isSignup = authTabMode === 'signup';
+  document.querySelectorAll('[data-auth-tab]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.authTab === authTabMode);
+  });
+  document.getElementById('authNameGroup')?.classList.toggle('hidden', !isSignup);
+  document.getElementById('pwStrengthWrap')?.classList.toggle('hidden', !isSignup);
+  const sub = document.getElementById('authSubmitBtn');
+  if (sub) sub.textContent = isSignup ? 'Create Account' : 'Sign In';
+  const pw = document.getElementById('authPasswordInput');
+  if (pw) pw.autocomplete = isSignup ? 'new-password' : 'current-password';
+}
+
+function bindAuthModal() {
+  document.getElementById('authCloseBtn')?.addEventListener('click', closeAuthModal);
+  document.getElementById('authModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'authModal') closeAuthModal();
+  });
+
+  document.querySelectorAll('[data-auth-tab]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      authTabMode = btn.dataset.authTab;
+      document.getElementById('authErrorBox')?.classList.add('hidden');
+      syncAuthTabUI();
+    })
+  );
+
+  document.getElementById('authPasswordInput')?.addEventListener('input', (e) => {
+    if (authTabMode !== 'signup') return;
+    const { score, label } = evaluatePasswordStrength(e.target.value);
+    const fill = document.getElementById('pwStrengthFill');
+    const lbl = document.getElementById('pwStrengthLabel');
+    const colors = ['', '#ef4444', '#f59e0b', '#3b82f6', '#22c55e'];
+    if (fill) {
+      fill.style.width = `${score * 25}%`;
+      fill.style.background = colors[score] || 'transparent';
+    }
+    if (lbl) lbl.textContent = label;
+  });
+
+  document.getElementById('authEmailForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errBox = document.getElementById('authErrorBox');
+    errBox?.classList.add('hidden');
+    const name = document.getElementById('authNameInput')?.value || '';
+    const email = document.getElementById('authEmailInput')?.value || '';
+    const password = document.getElementById('authPasswordInput')?.value || '';
+    try {
+      currentUser = authTabMode === 'signup'
+        ? await signUpWithEmail({ name, email, password })
+        : await signInWithEmail({ email, password });
+      syncAccountUI();
+      closeAuthModal();
+      showToast(`Signed in as ${currentUser.name}`, 'success');
+      if (state.view === 'permissions') renderPermissions();
+    } catch (err) {
+      if (errBox) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      }
+    }
+  });
+
+  document.querySelectorAll('[data-oauth]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const provider = btn.dataset.oauth;
+      if (isSupabaseConfigured()) {
+        startLiveSupabaseOAuth(provider);
+        return;
+      }
+      pendingOAuthProvider = provider;
+      const info = PROVIDERS[provider] || PROVIDERS.google;
+      document.getElementById('authMainStep')?.classList.add('hidden');
+      document.getElementById('authOAuthStep')?.classList.remove('hidden');
+      const iconBox = document.getElementById('oauthStepIcon');
+      if (iconBox) iconBox.innerHTML = ICONS[provider] || ICONS.user;
+      const title = document.getElementById('oauthStepTitle');
+      if (title) title.textContent = `Continue with ${info.label}`;
+      const emailInput = document.getElementById('oauthEmailInput');
+      if (emailInput) emailInput.placeholder = `you@${info.defaultDomain}`;
+      const confirmBtn = document.getElementById('oauthConfirmBtn');
+      if (confirmBtn) confirmBtn.textContent = `Continue with ${info.label}`;
+      document.getElementById('oauthNameInput')?.focus();
+    })
+  );
+
+  document.getElementById('oauthBackBtn')?.addEventListener('click', () => {
+    document.getElementById('authOAuthStep')?.classList.add('hidden');
+    document.getElementById('authMainStep')?.classList.remove('hidden');
+  });
+
+  document.getElementById('oauthLocalForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const errBox = document.getElementById('oauthErrorBox');
+    errBox?.classList.add('hidden');
+    const name = document.getElementById('oauthNameInput')?.value || '';
+    const email = document.getElementById('oauthEmailInput')?.value || '';
+    try {
+      currentUser = signInWithOAuthLocal({
+        provider: pendingOAuthProvider || 'google',
+        name,
+        email,
+      });
+      syncAccountUI();
+      closeAuthModal();
+      const info = PROVIDERS[currentUser.provider] || PROVIDERS.google;
+      showToast(`Connected via ${info.label} as ${currentUser.name}`, 'success');
+      if (state.view === 'permissions') renderPermissions();
+    } catch (err) {
+      if (errBox) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      }
+    }
+  });
+}
+
+/* ================= ACCOUNT & SETTINGS VIEW ================= */
 function renderPermissions() {
   const el = document.getElementById('view-permissions');
+  const tab = state.settingsTab || 'profile';
   const notifPerm = typeof Notification !== 'undefined' ? Notification.permission : 'unsupported';
   const micStatus = state.perms.mic;
+  const authCfg = loadAuthConfig();
+  const isLiveOAuth = isSupabaseConfigured();
+
+  let bodyHtml = '';
+
+  if (tab === 'profile') {
+    const connected = new Set(currentUser?.connectedProviders || []);
+    bodyHtml = currentUser
+      ? `
+      <div class="card" style="margin-bottom:16px">
+        <div class="settings-profile-banner">
+          <div class="avatar-circle lg">${
+            currentUser.avatarUrl
+              ? `<img src="${esc(currentUser.avatarUrl)}" alt="${esc(currentUser.name)}" />`
+              : esc(getInitials(currentUser.name, currentUser.email))
+          }</div>
+          <div class="settings-profile-info">
+            <div class="settings-profile-name">${esc(currentUser.name)}</div>
+            <div class="settings-profile-email">${esc(currentUser.email)} · ${esc(currentUser.role || 'Builder')}</div>
+            <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
+              <span class="badge ${currentUser.authMode === 'supabase' ? 'badge-success' : 'badge-primary'}">
+                ${currentUser.authMode === 'supabase' ? 'Live OAuth Session' : 'Local Demo Session'}
+              </span>
+              <span class="badge">Primary: ${esc(PROVIDERS[currentUser.provider]?.label || currentUser.provider)}</span>
+            </div>
+          </div>
+          <button class="btn-danger-sm" id="signOutBtn">${ICONS.logOut} Sign Out</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Display Name</label>
+            <input class="form-input" id="profName" value="${esc(currentUser.name)}" style="margin:4px 0 12px" />
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Role</label>
+            <input class="form-input" id="profRole" value="${esc(currentUser.role || '')}" placeholder="e.g., Final Year CS Student" style="margin:4px 0 12px" />
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Primary Track</label>
+            <select class="form-select" id="profTrack" style="margin:4px 0 12px">
+              ${['Full-Stack', 'AI / ML', 'Web3', 'Mobile', 'Cloud / DevOps', 'UI / UX & Product']
+                .map((tr) => `<option value="${esc(tr)}" ${currentUser.track === tr ? 'selected' : ''}>${esc(tr)}</option>`)
+                .join('')}
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">GitHub URL</label>
+            <input class="form-input" id="profGithub" value="${esc(currentUser.githubUrl || '')}" placeholder="https://github.com/username" style="margin:4px 0 12px" />
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">LinkedIn URL</label>
+            <input class="form-input" id="profLinkedin" value="${esc(currentUser.linkedinUrl || '')}" placeholder="https://linkedin.com/in/username" style="margin:4px 0 12px" />
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Short Bio</label>
+            <input class="form-input" id="profBio" value="${esc(currentUser.bio || '')}" placeholder="Building reliable products at hackathons." style="margin:4px 0 12px" />
+          </div>
+        </div>
+        <button class="btn-primary-sm" id="saveProfileBtn">Save Profile</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Connected Sign-In Methods</h3>
+            <p style="margin:2px 0 0;font-size:12.5px;color:var(--text-muted)">Manage linked identity providers for your workspace.</p>
+          </div>
+        </div>
+        ${Object.values(PROVIDERS)
+          .map((p) => {
+            const isLinked = connected.has(p.id);
+            return `
+            <div class="provider-row">
+              <div class="provider-row-left">
+                <span style="display:grid;place-items:center;width:24px">${ICONS[p.id] || ICONS.mail}</span>
+                <div>
+                  <div style="font-weight:600;font-size:13.5px">${esc(p.label)}</div>
+                  <div style="font-size:12px;color:var(--text-soft)">${esc(p.sublabel)}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="badge ${isLinked ? 'badge-success' : ''}">${isLinked ? 'Connected' : 'Not linked'}</span>
+                <button class="btn-ghost-sm" data-toggle-provider="${p.id}">${isLinked ? 'Disconnect' : 'Connect'}</button>
+              </div>
+            </div>`;
+          })
+          .join('')}
+      </div>`
+      : `
+      <div class="card" style="text-align:center;padding:38px 24px">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--primary-soft);border:1px solid var(--primary-border);display:grid;place-items:center;margin:0 auto 14px;color:var(--accent)">
+          ${ICONS.user}
+        </div>
+        <h3 style="margin:0 0 6px;font-size:18px">You are browsing as a Guest</h3>
+        <p style="margin:0 auto 18px;max-width:460px;font-size:13.5px;color:var(--text-muted)">
+          Sign in with Google (Gmail), GitHub, Apple, or Email to create a developer profile, manage connected providers, and personalize your workspace.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-primary" id="openAuthFromSettingsBtn">Sign In / Create Account</button>
+          <button class="btn-secondary" id="replayIntroBtn">${ICONS.play} Replay Intro</button>
+        </div>
+      </div>`;
+  } else if (tab === 'appearance') {
+    const accents = [
+      { id: 'cobalt', label: 'Cobalt', color: '#3b82f6' },
+      { id: 'emerald', label: 'Emerald', color: '#10b981' },
+      { id: 'violet', label: 'Violet', color: '#8b5cf6' },
+      { id: 'graphite', label: 'Graphite', color: '#a1a1aa' },
+    ];
+    bodyHtml = `
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:14px">Workspace Appearance</h3>
+
+        <div class="perm-card">
+          <div class="perm-info">
+            <h4>Color Theme</h4>
+            <p>Switch between obsidian dark mode and clean daylight light mode.</p>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="chip ${state.theme === 'dark' ? 'active' : ''}" data-set-theme="dark">Dark</button>
+            <button class="chip ${state.theme === 'light' ? 'active' : ''}" data-set-theme="light">Light</button>
+          </div>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-info">
+            <h4>Accent Color</h4>
+            <p>Select a restrained single-hue accent applied across buttons, highlights, and charts.</p>
+          </div>
+          <div class="accent-swatches">
+            ${accents
+              .map(
+                (a) => `
+              <button class="accent-swatch ${state.accent === a.id ? 'active' : ''}" data-set-accent="${a.id}">
+                <span class="swatch-dot" style="background:${a.color}"></span>
+                ${a.label}
+              </button>`
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-info">
+            <h4>Reduce Motion</h4>
+            <p>Disable canvas animations and transitions for accessibility or low-power devices.</p>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+            <input type="checkbox" id="reduceMotionChk" ${state.reduceMotion ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--primary)" />
+            Enabled
+          </label>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-info">
+            <h4>Animated Opening Screen</h4>
+            <p>Preview the full-screen animated welcome experience and rotating engineering quote.</p>
+          </div>
+          <button class="btn-secondary" id="replayIntroBtn">${ICONS.play} Replay Intro</button>
+        </div>
+      </div>`;
+  } else if (tab === 'auth') {
+    bodyHtml = `
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Live OAuth Configuration (Supabase Auth)</h3>
+            <p style="margin:3px 0 0;font-size:12.5px;color:var(--text-muted)">
+              By default, HackVerse uses instant Local Demo Auth on static GitHub Pages. Connect a free Supabase project below to enable live redirect-based Google, GitHub, and Apple OAuth.
+            </p>
+          </div>
+          <span class="badge ${isLiveOAuth ? 'badge-success' : 'badge-primary'}">
+            ${isLiveOAuth ? 'Live OAuth Active' : 'Local Demo Mode'}
+          </span>
+        </div>
+
+        <div class="grid-2" style="margin-top:8px">
+          <div>
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Supabase Project URL</label>
+            <input class="form-input" id="supaUrlInput" value="${esc(authCfg.supabaseUrl)}" placeholder="https://xyzcompany.supabase.co" style="margin:4px 0 12px" />
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Supabase Anon Public Key</label>
+            <input type="password" class="form-input" id="supaKeyInput" value="${esc(authCfg.supabaseAnonKey)}" placeholder="eyJhbGciOi..." style="margin:4px 0 12px" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn-primary-sm" id="saveSupaBtn">Save OAuth Config</button>
+          <button class="btn-ghost-sm" id="clearSupaBtn">Switch Back to Demo Mode</button>
+        </div>
+
+        <div style="padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg-inset);border:1px solid var(--border);font-size:12.5px;color:var(--text-muted)">
+          <strong style="color:var(--text)">Capstone Deployment Note:</strong> Enable Google, GitHub, and Apple inside your Supabase Dashboard → Authentication → Providers, and add
+          <code style="font-size:11.5px;color:var(--accent)">${esc(window.location.origin + window.location.pathname)}</code> as an allowed Redirect URL.
+        </div>
+      </div>`;
+  } else if (tab === 'permissions') {
+    bodyHtml = `
+      <div class="card" style="margin-bottom:16px">
+        <h3 class="card-title" style="margin-bottom:14px">Browser Permissions</h3>
+
+        <div class="perm-card">
+          <div class="perm-info">
+            <h4>Microphone Access</h4>
+            <p>Enables voice input for the mentor and hands-free pitch rehearsal.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="badge ${micStatus === 'granted' ? 'badge-success' : 'badge-warning'}">${esc(micStatus.toUpperCase())}</span>
+            <button class="btn-primary-sm" id="grantMicBtn">${micStatus === 'granted' ? 'Granted' : 'Grant Access'}</button>
+          </div>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-info">
+            <h4>Desktop Notifications</h4>
+            <p>Receive browser alerts for live hackathons closing within 7 days.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="badge ${notifPerm === 'granted' ? 'badge-success' : 'badge-warning'}">${esc(String(notifPerm).toUpperCase())}</span>
+            <button class="btn-primary-sm" id="grantNotifBtn">${notifPerm === 'granted' ? 'Send Test Alert' : 'Grant Access'}</button>
+          </div>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-info">
+            <h4>Clipboard Access</h4>
+            <p>One-click copying for README templates, timelines, and pitch scripts.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="badge badge-success">READY</span>
+            <button class="btn-secondary" id="testClipboardBtn">Test Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Live LLM Integration (Optional)</h3>
+            <p style="margin:2px 0 0;color:var(--text-muted);font-size:12.5px">Connect Gemini, OpenAI, Groq, OpenRouter, or a custom OpenAI-compatible endpoint.</p>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px;cursor:pointer">
+            <input type="checkbox" id="llmEnabledChk" ${state.llmConfig.enabled ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--primary)" />
+            Enable Live AI
+          </label>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Provider</label>
+            <select class="form-select" id="llmProvider" style="margin:4px 0 12px">
+              <option value="gemini" ${state.llmConfig.provider === 'gemini' ? 'selected' : ''}>Google Gemini API</option>
+              <option value="openai" ${state.llmConfig.provider === 'openai' ? 'selected' : ''}>OpenAI</option>
+              <option value="groq" ${state.llmConfig.provider === 'groq' ? 'selected' : ''}>Groq</option>
+              <option value="openrouter" ${state.llmConfig.provider === 'openrouter' ? 'selected' : ''}>OpenRouter</option>
+              <option value="custom" ${state.llmConfig.provider === 'custom' ? 'selected' : ''}>Custom OpenAI-Compatible URL</option>
+            </select>
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Model Name (optional)</label>
+            <input class="form-input" id="llmModel" value="${esc(state.llmConfig.model)}" placeholder="gemini-3.6-flash / gpt-4o-mini" style="margin:4px 0 12px" />
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">API Key (stored locally only)</label>
+            <input type="password" class="form-input" id="llmKey" value="${esc(state.llmConfig.apiKey)}" placeholder="Paste your API key..." style="margin:4px 0 12px" />
+            <label style="font-size:12px;font-weight:500;color:var(--text-muted)">Custom Endpoint</label>
+            <input class="form-input" id="llmEndpoint" value="${esc(state.llmConfig.endpoint)}" placeholder="https://api.example.com/v1/chat/completions" style="margin:4px 0 12px" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-primary-sm" id="saveLlmBtn">Save AI Settings</button>
+          <button class="btn-ghost-sm" id="clearLlmBtn">Clear Key</button>
+        </div>
+      </div>`;
+  } else if (tab === 'data') {
+    bodyHtml = `
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:14px">Data &amp; Privacy</h3>
+
+        <div class="perm-card">
+          <div class="perm-info">
+            <h4>Export Workspace Backup</h4>
+            <p>Download your completed modules (${state.completedModules.length}), saved events (${state.savedHackathons.length}), checklist, and drafts as JSON.</p>
+          </div>
+          <button class="btn-secondary" id="exportDataBtn">${ICONS.download} Export JSON</button>
+        </div>
+
+        <div class="perm-card">
+          <div class="perm-info">
+            <h4>Reset Local Workspace</h4>
+            <p>Clear local progress, saved events, checklist, and chat history on this browser.</p>
+          </div>
+          <button class="btn-danger-sm" id="resetProgressBtn">Reset Local Data</button>
+        </div>
+      </div>`;
+  }
 
   el.innerHTML = `
     <div class="page-header">
       <div>
-        <h1 class="page-title">🔐 ${esc(t(state.lang, 'permTitle'))}</h1>
+        <h1 class="page-title">${esc(t(state.lang, 'permTitle'))}</h1>
         <p class="page-subtitle">${esc(t(state.lang, 'permSubtitle'))}</p>
       </div>
     </div>
-
-    <div class="card" style="margin-bottom:18px">
-      <h3 class="card-title" style="margin-bottom:14px">Browser Permissions & Direct Access Center</h3>
-
-      <div class="perm-card">
-        <div class="perm-info">
-          <h4>🎙️ Microphone Access (Voice Mentor & Pitch Practice)</h4>
-          <p>Enables speaking directly to your AI mentor in ${esc(getLangInfo(state.lang).native)} and rehearsing your 3-minute pitch hands-free.</p>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <span class="badge ${micStatus === 'granted' ? 'badge-success' : 'badge-warning'}">${esc(micStatus.toUpperCase())}</span>
-          <button class="btn-primary-sm" id="grantMicBtn">${micStatus === 'granted' ? 'Granted ✓' : 'Grant Mic Access'}</button>
-        </div>
-      </div>
-
-      <div class="perm-card">
-        <div class="perm-info">
-          <h4>🔔 Desktop Notifications (Closing-Soon Deadline Alerts)</h4>
-          <p>Receive browser alerts for live hackathons closing within 7 days and reminders for your bookmarked events.</p>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <span class="badge ${notifPerm === 'granted' ? 'badge-success' : 'badge-warning'}">${esc(String(notifPerm).toUpperCase())}</span>
-          <button class="btn-primary-sm" id="grantNotifBtn">${notifPerm === 'granted' ? 'Send Test Alert' : 'Grant Notifications'}</button>
-        </div>
-      </div>
-
-      <div class="perm-card">
-        <div class="perm-info">
-          <h4>📋 Clipboard Access (1-Click Templates & Scripts)</h4>
-          <p>Instant copying for pitch scripts, GitHub READMEs, timelines, and Discord intros.</p>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <span class="badge badge-success">READY</span>
-          <button class="btn-secondary" id="testClipboardBtn">Test Copy</button>
-        </div>
-      </div>
-
-      <div class="perm-card">
-        <div class="perm-info">
-          <h4>🌐 Direct External Browser Launch (Devpost, MLH, Unstop, Devfolio, DoraHacks)</h4>
-          <p>Open official registration pages, rules, API docs, and cloud consoles directly in new browser tabs.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn-ghost-sm" href="https://devpost.com/hackathons" target="_blank" rel="noopener noreferrer">Devpost ↗</a>
-          <a class="btn-ghost-sm" href="https://www.mlh.com/seasons/2027/events" target="_blank" rel="noopener noreferrer">MLH ↗</a>
-          <a class="btn-ghost-sm" href="https://unstop.com/hackathons" target="_blank" rel="noopener noreferrer">Unstop ↗</a>
-          <a class="btn-ghost-sm" href="https://devfolio.co/hackathons" target="_blank" rel="noopener noreferrer">Devfolio ↗</a>
-          <a class="btn-ghost-sm" href="https://dorahacks.io/hackathon" target="_blank" rel="noopener noreferrer">DoraHacks ↗</a>
-        </div>
-      </div>
-
-      <div class="perm-card">
-        <div class="perm-info">
-          <h4>💾 Local Storage Persistence</h4>
-          <p>Saves your completed modules (${state.completedModules.length}), saved hackathons (${state.savedHackathons.length}), checklist, and mentor chat privately on your device.</p>
-        </div>
-        <button class="btn-danger-sm" id="resetProgressBtn">Reset Local Data</button>
-      </div>
-
-      <p style="font-size:12px;color:var(--text-soft);margin:8px 0 0">
-        ℹ️ Security note: Modern browsers always require your explicit click to grant hardware/system permissions like Mic or Notifications. HackVerse never uploads your private data anywhere unless you explicitly enable an external LLM API key below.
-      </p>
+    <div class="tabs-row">
+      <button class="chip ${tab === 'profile' ? 'active' : ''}" data-stab="profile">Profile</button>
+      <button class="chip ${tab === 'appearance' ? 'active' : ''}" data-stab="appearance">Appearance</button>
+      <button class="chip ${tab === 'auth' ? 'active' : ''}" data-stab="auth">Authentication &amp; OAuth</button>
+      <button class="chip ${tab === 'permissions' ? 'active' : ''}" data-stab="permissions">Permissions &amp; AI</button>
+      <button class="chip ${tab === 'data' ? 'active' : ''}" data-stab="data">Data &amp; Privacy</button>
     </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h3 class="card-title">✨ Optional: Connect Live AI LLM</h3>
-          <p style="margin:4px 0 0;color:var(--text-muted);font-size:13px">HackVerse includes a smart built-in mentor out of the box. Connect your own Gemini, OpenAI, Groq, OpenRouter, or custom endpoint key for unlimited free-form live AI replies.</p>
-        </div>
-        <label style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;cursor:pointer">
-          <input type="checkbox" id="llmEnabledChk" ${state.llmConfig.enabled ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--primary)" />
-          Enable Live AI
-        </label>
-      </div>
-      <div class="grid-2">
-        <div>
-          <label style="font-size:12px;font-weight:600">Provider</label>
-          <select class="form-select" id="llmProvider" style="margin:4px 0 12px">
-            <option value="gemini" ${state.llmConfig.provider === 'gemini' ? 'selected' : ''}>Google Gemini API</option>
-            <option value="openai" ${state.llmConfig.provider === 'openai' ? 'selected' : ''}>OpenAI</option>
-            <option value="groq" ${state.llmConfig.provider === 'groq' ? 'selected' : ''}>Groq (Ultra-Fast Free Tier)</option>
-            <option value="openrouter" ${state.llmConfig.provider === 'openrouter' ? 'selected' : ''}>OpenRouter</option>
-            <option value="custom" ${state.llmConfig.provider === 'custom' ? 'selected' : ''}>Custom OpenAI-Compatible URL</option>
-          </select>
-          <label style="font-size:12px;font-weight:600">Model Name (optional)</label>
-          <input class="form-input" id="llmModel" value="${esc(state.llmConfig.model)}" placeholder="gemini-3.6-flash / gpt-4o-mini / llama-3.3-70b-versatile" style="margin:4px 0 12px" />
-        </div>
-        <div>
-          <label style="font-size:12px;font-weight:600">API Key (stored locally in your browser only)</label>
-          <input type="password" class="form-input" id="llmKey" value="${esc(state.llmConfig.apiKey)}" placeholder="Paste your API key here..." style="margin:4px 0 12px" />
-          <label style="font-size:12px;font-weight:600">Custom Endpoint (only if provider = Custom)</label>
-          <input class="form-input" id="llmEndpoint" value="${esc(state.llmConfig.endpoint)}" placeholder="https://api.example.com/v1/chat/completions" style="margin:4px 0 12px" />
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn-primary-sm" id="saveLlmBtn">💾 Save AI Settings</button>
-        <button class="btn-ghost-sm" id="clearLlmBtn">Clear Key</button>
-      </div>
-    </div>
+    ${bodyHtml}
   `;
+
+  el.querySelectorAll('[data-stab]').forEach((b) =>
+    b.addEventListener('click', () => {
+      state.settingsTab = b.dataset.stab;
+      saveState();
+      renderPermissions();
+    })
+  );
+
+  el.querySelector('#openAuthFromSettingsBtn')?.addEventListener('click', () => openAuthModal('signin'));
+  el.querySelector('#replayIntroBtn')?.addEventListener('click', openSplashScreen);
+
+  el.querySelector('#signOutBtn')?.addEventListener('click', () => {
+    signOut();
+    currentUser = null;
+    syncAccountUI();
+    showToast('Signed out cleanly.', 'info');
+    renderPermissions();
+  });
+
+  el.querySelector('#saveProfileBtn')?.addEventListener('click', () => {
+    currentUser = updateProfile({
+      name: el.querySelector('#profName')?.value,
+      role: el.querySelector('#profRole')?.value,
+      track: el.querySelector('#profTrack')?.value,
+      githubUrl: el.querySelector('#profGithub')?.value,
+      linkedinUrl: el.querySelector('#profLinkedin')?.value,
+      bio: el.querySelector('#profBio')?.value,
+    });
+    syncAccountUI();
+    showToast('Profile saved.', 'success');
+    renderPermissions();
+  });
+
+  el.querySelectorAll('[data-toggle-provider]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      try {
+        currentUser = toggleProviderConnection(btn.dataset.toggleProvider);
+        showToast('Sign-in providers updated.', 'success');
+        renderPermissions();
+      } catch (err) {
+        showToast(err.message, 'warning');
+      }
+    })
+  );
+
+  el.querySelectorAll('[data-set-theme]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.theme = btn.dataset.setTheme;
+      saveState();
+      applyTheme();
+      renderPermissions();
+    })
+  );
+
+  el.querySelectorAll('[data-set-accent]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.accent = btn.dataset.setAccent;
+      saveState();
+      applyTheme();
+      renderPermissions();
+    })
+  );
+
+  el.querySelector('#reduceMotionChk')?.addEventListener('change', (e) => {
+    state.reduceMotion = e.target.checked;
+    saveState();
+    applyTheme();
+    showToast(state.reduceMotion ? 'Reduced motion enabled.' : 'Animations enabled.', 'info');
+  });
+
+  el.querySelector('#saveSupaBtn')?.addEventListener('click', () => {
+    const cfg = saveAuthConfig({
+      supabaseUrl: el.querySelector('#supaUrlInput')?.value,
+      supabaseAnonKey: el.querySelector('#supaKeyInput')?.value,
+    });
+    showToast(cfg.mode === 'supabase' ? 'Live Supabase OAuth configured.' : 'Saved in Local Demo Mode.', 'success');
+    renderPermissions();
+  });
+
+  el.querySelector('#clearSupaBtn')?.addEventListener('click', () => {
+    saveAuthConfig({ supabaseUrl: '', supabaseAnonKey: '' });
+    showToast('Switched back to Local Demo Mode.', 'info');
+    renderPermissions();
+  });
 
   el.querySelector('#grantMicBtn')?.addEventListener('click', async () => {
     try {
@@ -1653,7 +2277,7 @@ function renderPermissions() {
       state.perms.mic = 'granted';
       saveState();
       updateSidebarStats();
-      showToast('🎙️ Microphone access granted!', 'success');
+      showToast('Microphone access granted.', 'success');
       renderPermissions();
     } catch (err) {
       state.perms.mic = 'denied';
@@ -1673,10 +2297,10 @@ function renderPermissions() {
     saveState();
     updateSidebarStats();
     if (perm === 'granted') {
-      new Notification('HackVerse 0→Hero Connected! 🚀', {
+      new Notification('HackVerse Connected', {
         body: 'You will receive alerts for hackathons closing soon.',
       });
-      showToast('🔔 Notifications enabled!', 'success');
+      showToast('Notifications enabled.', 'success');
     } else {
       showToast('Notification permission was not granted.', 'warning');
     }
@@ -1684,14 +2308,25 @@ function renderPermissions() {
   });
 
   el.querySelector('#testClipboardBtn')?.addEventListener('click', () =>
-    copyText('HackVerse 0→Hero clipboard test successful!', '✅ Clipboard access verified!')
+    copyText('HackVerse clipboard test successful.', 'Clipboard access verified.')
   );
+
+  el.querySelector('#exportDataBtn')?.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), profile: currentUser, state }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `hackverse-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('Workspace backup exported.', 'success');
+  });
 
   el.querySelector('#resetProgressBtn')?.addEventListener('click', () => {
     if (confirm('Reset all local progress, notes, saved hackathons, and chat history?')) {
       localStorage.removeItem(STORAGE_KEY);
       state = structuredClone(defaultState);
       state.onboarded = true;
+      state.splashSeen = true;
       state.messages = [getWelcomeMessage(state.lang)];
       saveState();
       renderAllViews();
@@ -1708,7 +2343,7 @@ function renderPermissions() {
       endpoint: el.querySelector('#llmEndpoint').value.trim(),
     };
     saveState();
-    showToast('✅ Live AI settings saved locally!', 'success');
+    showToast('Live AI settings saved locally.', 'success');
     renderPermissions();
   });
 
@@ -1749,25 +2384,50 @@ function init() {
   try {
     applyTheme();
     applyLanguageToDOM('en');
+    syncAccountUI();
+    bindAuthModal();
 
     // Navigation buttons
     document.querySelectorAll('.nav-item').forEach((btn) =>
       btn.addEventListener('click', () => switchView(btn.dataset.view))
     );
     document.getElementById('mobileMenuBtn')?.addEventListener('click', () =>
-      document.getElementById('sidebar').classList.add('open')
+      document.getElementById('sidebar')?.classList.add('open')
     );
     document.getElementById('mobileCloseBtn')?.addEventListener('click', () =>
-      document.getElementById('sidebar').classList.remove('open')
+      document.getElementById('sidebar')?.classList.remove('open')
     );
     document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       saveState();
       applyTheme();
+      if (state.view === 'permissions') renderPermissions();
     });
     document.getElementById('permPillBtn')?.addEventListener('click', () => switchView('permissions'));
     document.getElementById('quickAskBtn')?.addEventListener('click', () => switchView('mentor'));
-    document.getElementById('fabMentor')?.addEventListener('click', () => switchView('mentor'));
+    document.getElementById('sidebarAccountBtn')?.addEventListener('click', () => {
+      if (currentUser) {
+        state.settingsTab = 'profile';
+        saveState();
+        switchView('permissions');
+      } else {
+        openAuthModal('signin');
+      }
+    });
+    document.getElementById('topbarAuthBtn')?.addEventListener('click', () => {
+      if (currentUser) {
+        state.settingsTab = 'profile';
+        saveState();
+        switchView('permissions');
+      } else {
+        openAuthModal('signin');
+      }
+    });
+
+    // Animated Opening Splash controls
+    document.getElementById('splashSkipBtn')?.addEventListener('click', () => closeSplashScreen(false));
+    document.getElementById('splashEnterBtn')?.addEventListener('click', () => closeSplashScreen(false));
+    document.getElementById('splashSignInBtn')?.addEventListener('click', () => closeSplashScreen(true));
 
     // Global search bar routes directly into Live Hackathons filter or Mentor
     document.getElementById('globalSearchInput')?.addEventListener('keydown', (e) => {
@@ -1785,11 +2445,20 @@ function init() {
       }
     });
 
-    // Ctrl+K / Cmd+K focus search
+    // Keyboard shortcuts: Ctrl+K search, Enter to dismiss splash, Escape to close modals
     window.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         document.getElementById('globalSearchInput')?.focus();
+      } else if (e.key === 'Escape') {
+        const authOpen = !document.getElementById('authModal')?.classList.contains('hidden');
+        if (authOpen) closeAuthModal();
+      } else if (e.key === 'Enter') {
+        const splashVisible = !document.getElementById('welcomeSplash')?.classList.contains('hidden');
+        const authOpen = !document.getElementById('authModal')?.classList.contains('hidden');
+        if (splashVisible && !authOpen && document.activeElement?.tagName !== 'BUTTON') {
+          closeSplashScreen(false);
+        }
       }
     });
 
@@ -1812,6 +2481,11 @@ function init() {
         switchView(next, true);
       }
     });
+
+    // Show the animated welcome page on first visit
+    if (!state.splashSeen && !currentUser) {
+      openSplashScreen();
+    }
 
     loadHackathonsFromServer(false);
 

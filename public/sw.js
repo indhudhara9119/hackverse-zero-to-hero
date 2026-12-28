@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hackverse-v5';
+const CACHE_NAME = 'hackverse-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const STATIC_ASSETS = [
   './icon-512.png',
   './manifest.json',
   './js/app.js',
+  './js/auth.js',
+  './js/icons.js',
   './js/i18n.js',
   './js/curriculum.js',
   './js/agent.js',
