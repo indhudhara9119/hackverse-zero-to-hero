@@ -1,5 +1,5 @@
 // Network first, so visitors always get the newest version; cache is the offline backup
-const CACHE = 'hackverse-v12';
+const CACHE = 'hackverse-v13';
 const FILES = ['./', './index.html', './styles.css', './icon.svg', './manifest.json', './data/hackathons-snapshot.json',
   ...['app', 'router', 'store', 'ui', 'events-data', 'hackathons', 'recommend', 'curriculum', 'agent', 'tools'].map((n) => `./js/${n}.js`),
   ...['home', 'card', 'academy', 'events', 'mentor', 'toolkit', 'settings', 'about'].map((n) => `./js/views/${n}.js`)];

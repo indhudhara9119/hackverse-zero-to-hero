@@ -36,7 +36,7 @@ function show({ focus = true } = {}) {
 const applyTheme = () => {
   const isDark = state.theme === 'dark';
   document.documentElement.dataset.theme = state.theme;
-  $('meta[name="theme-color"]').content = isDark ? '#05060b' : '#f5f7fb';
+  $('meta[name="theme-color"]').content = isDark ? '#08080c' : '#fafafa';
   const btn = $('#theme');
   btn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
   btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');

@@ -32,9 +32,12 @@ export function render(el) {
           <div class="ring-wrap">
             <svg class="ring-svg" viewBox="0 0 84 84" aria-hidden="true">
               <defs>
-                <linearGradient id="hudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#6366f1"/>
-                  <stop offset="100%" stop-color="#22d3ee"/>
+                <linearGradient id="hudGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FCAF45"/>
+                  <stop offset="28%" stop-color="#F77737"/>
+                  <stop offset="56%" stop-color="#E1306C"/>
+                  <stop offset="80%" stop-color="#C13584"/>
+                  <stop offset="100%" stop-color="#833AB4"/>
                 </linearGradient>
               </defs>
               <circle class="ring-bg" cx="42" cy="42" r="${r}"/>
