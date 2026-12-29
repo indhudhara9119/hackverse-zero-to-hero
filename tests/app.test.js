@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseRoute } from '../public/js/router.js';
-import { refreshDates } from '../public/js/hackathons.js';
+import { refreshDates, extractUniqueThemes, filterAndSortHackathons, DEFAULT_FILTERS } from '../public/js/hackathons.js';
 import { recommend } from '../public/js/recommend.js';
 import { generateTimeline } from '../public/js/tools.js';
 import { MODULES } from '../public/js/curriculum.js';
@@ -45,6 +45,18 @@ test('offline mentor matches the question asked', async () => {
   const ask = async (content) => (await askMentorAgent({ messages: [{ role: 'user', content }], liveHackathons: [], llmConfig: {} })).content;
   assert.match(await ask('How do judges score projects?'), /Judging/);
   assert.match(await ask('What is the best free tech stack for beginners?'), /Stacks/);
+  const ideas = await ask('Give me 3 winning hackathon ideas');
+  assert.match(ideas, /3 High-Impact Winning Hackathon Ideas/);
+  assert.ok(!ideas.includes('4. **Personal Exam'));
+});
+test('themes deduplicate Blockchain/Web3 and omit COVID-19', () => {
+  const sample = [
+    { id: '1', themes: ['Blockchain', 'COVID-19'] },
+    { id: '2', themes: ['Blockchain/Web3', 'AI'] },
+  ];
+  assert.deepEqual(extractUniqueThemes(sample), ['AI', 'Blockchain / Web3']);
+  const filtered = filterAndSortHackathons(sample, { ...DEFAULT_FILTERS, theme: 'Blockchain / Web3' });
+  assert.equal(filtered.length, 2);
 });
 test('rendered text cannot inject HTML or script links', () => {
   assert.ok(!markdown('<img src=x onerror=alert(1)>').includes('<img'));

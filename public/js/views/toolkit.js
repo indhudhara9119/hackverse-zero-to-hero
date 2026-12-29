@@ -34,9 +34,9 @@ const panels = {
   checklist: () => `<div class="card">${SUBMISSION_CHECKLIST.map((c) => `<label class="check"><input type="checkbox" data-check="${c.id}" ${state.checklist.includes(c.id) ? 'checked' : ''}> <span>${esc(c.text.replace(/`/g, ''))}</span></label>`).join('')}</div>`,
   readme: () => `<div class="card form">${field('rName', 'Project name')}${field('rProblem', 'Problem', true)}${field('rSolution', 'Solution', true)}${field('rStack', 'Tech stack')}${field('rRun', 'How to run')}</div>
     <div class="section-head"><h2>Preview</h2><button class="btn" data-copy>Copy</button></div><pre id="out"></pre>`,
-  stacks: () => `<div class="grid">${STACK_FINDER.map((s) => `<div class="card"><h3>${esc(s.name)}</h3><p class="muted small">${esc(s.frontend)} · ${esc(s.backend)} · ${esc(s.db)} · ${esc(s.host)}</p></div>`).join('')}</div>
+  stacks: () => `<h2>Starter stacks</h2><div class="grid-stacks">${STACK_FINDER.map((s) => `<div class="card"><span class="tag">${esc(s.track)}</span><h3>${esc(s.name)}</h3><p class="muted small">${esc(s.frontend)} · ${esc(s.backend)} · ${esc(s.db)} · ${esc(s.host)}</p></div>`).join('')}</div>
     <h2>Useful services</h2><p class="muted small">Free tiers change. Check current limits before the event.</p>
-    <div class="grid">${FREE_APIS.map((a) => `<a class="card link-card" href="${safeUrl(a.url)}" target="_blank" rel="noopener"><strong>${esc(a.name)} ↗</strong><span class="muted small">${esc(a.category)}</span></a>`).join('')}</div>`,
+    <div class="grid-services">${FREE_APIS.map((a) => `<a class="card link-card" href="${safeUrl(a.url)}" target="_blank" rel="noopener"><strong>${esc(a.name)} ↗</strong><span class="muted small">${esc(a.category)}</span></a>`).join('')}</div>`,
 };
 
 function update(el) {

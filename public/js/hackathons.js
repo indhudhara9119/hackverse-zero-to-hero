@@ -36,11 +36,18 @@ export async function fetchLiveHackathons() {
   return resp.json();
 }
 
+const normalizeTheme = (t) => {
+  const s = String(t || '').trim();
+  if (/^blockchain(\/web3)?$/i.test(s)) return 'Blockchain / Web3';
+  return s;
+};
+
 export function extractUniqueThemes(hackathons) {
   const set = new Set();
   for (const h of hackathons) {
     for (const theme of h.themes || []) {
-      if (theme) set.add(theme);
+      const n = normalizeTheme(theme);
+      if (n && !/^covid-?19$/i.test(n)) set.add(n);
     }
   }
   return Array.from(set).sort((a, b) => a.localeCompare(b));
@@ -73,7 +80,8 @@ export function filterAndSortHackathons(hackathons, filters, savedIds = []) {
     }
 
     if (filters.theme !== 'all') {
-      const hasTheme = (h.themes || []).some((t) => t.toLowerCase() === filters.theme.toLowerCase());
+      const target = normalizeTheme(filters.theme).toLowerCase();
+      const hasTheme = (h.themes || []).some((t) => normalizeTheme(t).toLowerCase() === target);
       if (!hasTheme) return false;
     }
 

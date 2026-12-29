@@ -179,7 +179,7 @@ Use the interactive **Timeline Generator** in **Toolkit** for 24h, 36h, or 48h e
   if (/\b(ideas?|brainstorm)\b/.test(q)) {
     return {
       role: 'assistant',
-      content: `#### 💡 4 High-Impact Winning Hackathon Idea Formulas
+      content: `#### 💡 3 High-Impact Winning Hackathon Ideas
 
 1. **Voice-First Accessibility Helper** *(Health / Social Good)*
    Live browser speech → instant plain-language medical/government form translator + emergency summary card.
@@ -191,9 +191,7 @@ Use the interactive **Timeline Generator** in **Toolkit** for 24h, 36h, or 48h e
 
 3. **Zero-Anxiety Disaster / Campus Safety Navigator** *(Maps / IoT / Social Good)*
    Real-time crowd-sourced hazard pinboard with offline fallback checklist and one-tap SOS location card.
-
-4. **Personal Exam & Skill Coach** *(Education / AI)*
-   Upload a syllabus PDF → auto-generates adaptive flashcards, spoken mini-quizzes, and weak-spot tracking.
+   *Why judges love it:* Resilient offline UX with clear real-world urgency.
 
 **Quick Check:** Aim for **16+/20** on our Idea Validator in the **Toolkit** before locking your build!`,
       followups: ['Help me pick a tech stack', 'Build a 24-hour timeline', 'How do judges score ideas?'],
@@ -253,7 +251,7 @@ ${liveSummary}`;
       const prov = llmConfig.provider || 'gemini';
 
       if (prov === 'gemini') {
-        const targetModel = llmConfig.model || 'gemini-3.6-flash';
+        const targetModel = llmConfig.model || 'gemini-2.5-flash';
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent`;
         const r = await fetch(url, {
           method: 'POST',

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HackVerse — Learn, find and finish hackathons</title>
   <meta name="description" content="Free hackathon lessons, open events and planning tools for first-time and returning builders." />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="theme-color" content="#05060b" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
@@ -31,7 +31,7 @@
 <body>
   <a class="skip" id="skip" href="#main">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href="#/home"><img src="./icon.svg" alt="" width="28" height="28"> HackVerse</a>
+    <a class="brand" href="#/home"><img src="./icon.svg" alt="" width="28" height="28"> <span>HackVerse</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#/home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a>
       <a href="#/academy" data-nav="academy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 012-2h13v18H6a2 2 0 01-2-2zm0 0a2 2 0 012-2h13"/></svg><span>Lessons</span></a>
@@ -39,13 +39,13 @@
       <a href="#/mentor" data-nav="mentor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Mentor</span></a>
       <a href="#/toolkit" data-nav="toolkit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM9 7V4h6v3M4 12h16"/></svg><span>Toolkit</span></a>
     </nav>
-    <div class="row">
-      <button class="icon" id="theme" aria-label="Change theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg></button>
-      <a class="icon" href="#/settings" data-nav="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"/></svg></a>
+    <div class="row header-actions">
+      <button class="icon" id="theme" aria-label="Switch to light mode" title="Toggle theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <a class="icon" href="#/settings" data-nav="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"/></svg></a>
     </div>
   </header>
   <main id="main" tabindex="-1"><noscript>HackVerse needs JavaScript to run.</noscript></main>
-  <footer class="footer"><a href="#/about">About and privacy</a></footer>
+  <footer class="footer"><a class="footer-link" href="#/about">About &amp; Privacy</a></footer>
   <div id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./js/app.js"></script>
 </body>

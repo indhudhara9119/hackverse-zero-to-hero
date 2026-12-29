@@ -84,6 +84,16 @@ export const STACK_FINDER = [
     host: 'Built-in 1-click publish',
     why: 'Lets non-coders ship real working solutions in hours (verify event allows no-code first!).',
   },
+  {
+    name: 'Custom Stack Rule of Thumb',
+    track: 'Strategy',
+    level: 'All Levels',
+    frontend: 'Pick the UI you already know',
+    backend: 'Use 1 API + 1 sponsor SDK max',
+    db: 'Skip auth unless truly required',
+    host: 'Deploy "Hello World" in Hour 1',
+    why: 'Winning teams spend 80% of time on the core demo flow, not fighting new setup tools.',
+  },
 ];
 
 export const FREE_APIS = [

@@ -1,9 +1,18 @@
 import { state, save, wipe } from '../store.js';
 import { $, esc, toast, pageHead } from '../ui.js';
 
+const MODELS = {
+  gemini: 'gemini-2.5-flash',
+  openai: 'gpt-4o-mini',
+  groq: 'llama-3.3-70b-versatile',
+  openrouter: 'openai/gpt-4o-mini',
+  custom: '',
+};
+
 export function render(el) {
   const l = state.llm;
-  el.innerHTML = `${pageHead('Settings')}
+  const isCustom = l.provider === 'custom';
+  el.innerHTML = `${pageHead('Settings', 'Configure optional live AI and manage your local browser data.')}
     <h2>Live AI mentor (optional)</h2>
     <form class="card form" id="ai">
       <p class="muted small">Your key stays in this browser and is sent only to the provider you pick. Anyone using this browser can read it, so do not use a shared computer.</p>
@@ -11,16 +20,23 @@ export function render(el) {
       <label>Provider<select id="provider">${['gemini', 'openai', 'groq', 'openrouter', 'custom'].map((p) => `<option ${l.provider === p ? 'selected' : ''}>${p}</option>`).join('')}</select></label>
       <label>Model<input id="model" value="${esc(l.model)}"></label>
       <label>API key<input id="apiKey" type="password" autocomplete="off" value="${esc(l.apiKey)}"></label>
-      <label>Endpoint (custom only)<input id="endpoint" type="url" value="${esc(l.endpoint)}"></label>
-      <button class="btn primary">Save</button>
+      <label id="endpointWrap" ${isCustom ? '' : 'hidden'}>Endpoint (custom only)<input id="endpoint" type="url" placeholder="https://your-endpoint/v1/chat/completions" value="${esc(l.endpoint)}"></label>
+      <div class="row"><button class="btn primary compact">Save</button></div>
     </form>
     <h2>Your data</h2>
-    <div class="card"><p class="muted">Progress, saved events and drafts are stored only on this device.</p>
-      <div class="row"><button class="btn" id="export">Download my data</button><button class="btn danger" id="wipe">Delete my data</button></div></div>
-    <p><a href="#/about">About and privacy</a></p>`;
+    <div class="card">
+      <p class="muted">Progress, saved events and drafts are stored only on this device.</p>
+      <div class="row">
+        <button class="btn" id="export">Download my data</button>
+        <button class="btn danger" id="wipe">Delete my data</button>
+      </div>
+    </div>`;
+
   $('#provider', el).addEventListener('change', (e) => {
-    $('#model', el).value = { gemini: 'gemini-3.6-flash', openai: 'gpt-4o-mini', groq: 'llama-3.3-70b-versatile', openrouter: 'openai/gpt-4o-mini', custom: '' }[e.target.value];
+    const prov = e.target.value;
+    $('#model', el).value = MODELS[prov] ?? '';
     $('#apiKey', el).value = '';
+    $('#endpointWrap', el).hidden = prov !== 'custom';
   });
   $('#ai', el).addEventListener('submit', (e) => {
     e.preventDefault();

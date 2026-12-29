@@ -48,8 +48,10 @@ function renderAll(body, updated) {
       ${select('theme', 'Theme', withAll('Any', extractUniqueThemes(feed.list)))}
       ${select('prize', 'Prize', [['all', 'Any'], ['cash', 'Cash'], ['1k', '$1,000+'], ['10k', '$10,000+']])}
       ${select('sort', 'Sort by', [['featured', 'Recommended order'], ['closing', 'Closing soonest'], ['prize', 'Highest prize'], ['title', 'Name']])}
-      <label class="check"><input type="checkbox" id="savedOnly" ${f.savedOnly ? 'checked' : ''}> Saved only</label>
-      <button class="btn" id="reset">Reset filters</button>
+      <div class="filters-footer">
+        <label class="check"><input type="checkbox" id="savedOnly" ${f.savedOnly ? 'checked' : ''}> Saved only</label>
+        <button class="btn compact" id="reset">Reset filters</button>
+      </div>
     </div>
     <p class="muted small" id="count" role="status"></p>
     <div class="grid" id="results"></div>

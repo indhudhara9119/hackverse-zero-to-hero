@@ -14,6 +14,9 @@ const views = { home, academy, events, mentor, toolkit, settings, about };
 const titles = { home: 'Home', academy: 'Lessons', events: 'Hackathons', mentor: 'Mentor', toolkit: 'Toolkit', settings: 'Settings', about: 'About' };
 const main = $('#main');
 
+const SUN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+const MOON_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg>';
+
 function show({ focus = true } = {}) {
   const { view, param } = parseRoute(location.hash);
   main.innerHTML = '';
@@ -31,9 +34,15 @@ function show({ focus = true } = {}) {
 }
 
 const applyTheme = () => {
+  const isDark = state.theme === 'dark';
   document.documentElement.dataset.theme = state.theme;
-  $('meta[name="theme-color"]').content = state.theme === 'dark' ? '#0b0d12' : '#f7f8fa';
+  $('meta[name="theme-color"]').content = isDark ? '#05060b' : '#f5f7fb';
+  const btn = $('#theme');
+  btn.innerHTML = isDark ? SUN_ICON : MOON_ICON;
+  btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
 };
+
 $('#theme').addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   save();

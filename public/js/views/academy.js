@@ -16,7 +16,7 @@ export function render(el, lessonId) {
   el.innerHTML = `
     <a class="back" href="#/academy">← All lessons</a>
     <article class="lesson">
-      <p class="muted small">Lesson ${lesson.num} of ${MODULES.length} · ${esc(levelLabel(lesson.level))} · ${esc(lesson.duration)}</p>
+      <p class="muted small mono">Lesson ${lesson.num} of ${MODULES.length} · ${esc(levelLabel(lesson.level))} · ${esc(lesson.duration)}</p>
       <h1 tabindex="-1">${esc(lesson.title)}</h1>
       <p class="lead">${inline(lesson.summary)}</p>
       <h2>What you will learn</h2>${list(lesson.objectives)}
@@ -25,7 +25,7 @@ export function render(el, lessonId) {
         <div class="card"><h3>Do</h3>${list(lesson.dos)}</div>
         <div class="card"><h3>Avoid</h3>${list(lesson.donts)}</div>
       </div>
-      <div class="section-head"><h2>${esc(lesson.templateTitle)}</h2><button class="btn" id="copyTpl">Copy</button></div>
+      <div class="snippet-head"><h2>${esc(lesson.templateTitle)}</h2><button class="btn compact" id="copyTpl">Copy</button></div>
       <pre>${esc(lesson.template)}</pre>
       <h2>Quick check</h2>
       <fieldset class="quiz"><legend>${esc(lesson.quiz.question)}</legend>
@@ -35,9 +35,9 @@ export function render(el, lessonId) {
         }).join('')}
         ${picked === undefined ? '' : `<p role="status"><strong>${picked === lesson.quiz.answer ? 'Correct.' : 'Not quite.'}</strong> ${esc(lesson.quiz.explanation)}</p>`}
       </fieldset>
-      <button class="btn primary wide" id="doneBtn" aria-pressed="${done}">${done ? '✓ Completed' : 'Mark as complete'}</button>
-      <nav class="row between" aria-label="Lessons">
+      <nav class="lesson-nav" aria-label="Lessons">
         ${prev ? `<a class="btn" href="#/academy/${prev.id}">← Previous</a>` : '<span></span>'}
+        <button class="btn primary compact" id="doneBtn" aria-pressed="${done}">${done ? '✓ Completed' : 'Mark as complete'}</button>
         ${next ? `<a class="btn" href="#/academy/${next.id}">Next →</a>` : '<span></span>'}
       </nav>
     </article>`;
@@ -56,13 +56,13 @@ export function render(el, lessonId) {
 
 function renderList(el) {
   const pct = Math.round((state.completed.length / MODULES.length) * 100);
-  el.innerHTML = `${pageHead('Lessons', `${state.completed.length} of ${MODULES.length} completed`)}
+  el.innerHTML = `${pageHead('Lessons', `${state.completed.length} of ${MODULES.length} completed · ${pct}%`)}
     <progress max="100" value="${pct}" aria-label="Course progress"></progress>
     ${LEVELS.filter((l) => l.id !== 'all').map((level) => `
       <h2>${esc(level.label)}</h2>
       <div class="list">${MODULES.filter((m) => m.level === level.id).map((m) => `
         <a class="card lesson-row" href="#/academy/${m.id}">
           <span class="num ${state.completed.includes(m.id) ? 'done' : ''}">${state.completed.includes(m.id) ? '✓' : m.num}</span>
-          <span><strong>${esc(m.title)}</strong><span class="muted small">${esc(m.duration)}</span></span>
+          <span><strong>${esc(m.title)}</strong><span class="muted small mono">${esc(m.duration)}</span></span>
         </a>`).join('')}</div>`).join('')}`;
 }
