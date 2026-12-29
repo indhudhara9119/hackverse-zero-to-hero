@@ -30,25 +30,10 @@ export function refreshDates(list, now = new Date()) {
     });
 }
 
-export async function fetchLiveHackathons(forceRefresh = false) {
-  const apiUrl = forceRefresh ? './api/hackathons?refresh=1' : './api/hackathons';
-  try {
-    const resp = await fetch(apiUrl);
-    if (resp.ok) {
-      const ct = resp.headers.get('content-type') || '';
-      if (ct.includes('application/json')) {
-        return await resp.json();
-      }
-    }
-  } catch {
-    // Fall back to static synced snapshot on static hosting (e.g. GitHub Pages)
-  }
-
-  const snapResp = await fetch(`./data/hackathons-snapshot.json?t=${Date.now()}`);
-  if (!snapResp.ok) {
-    throw new Error(`Could not load live hackathons (${snapResp.status})`);
-  }
-  return snapResp.json();
+export async function fetchLiveHackathons() {
+  const resp = await fetch('./data/hackathons-snapshot.json', { cache: 'no-cache' });
+  if (!resp.ok) throw new Error(`Could not load events (${resp.status})`);
+  return resp.json();
 }
 
 export function extractUniqueThemes(hackathons) {

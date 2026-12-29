@@ -2,7 +2,7 @@ import { MODULES } from './curriculum.js';
 import { SUBMISSION_CHECKLIST } from './tools.js';
 
 const WELCOME_TEXT =
-  '👋 Hey builder! I’m your **HackVerse 0→Hero Mentor**. Ask me anything about hackathons — from absolute zero to winning advanced prizes — or pick a quick mode!';
+  '👋 Hey builder! I’m your **HackVerse 0→Hero Mentor**. Ask me anything about hackathons — from your first one to chasing prizes. Pick a starter below or type a question.';
 
 export function getWelcomeMessage() {
   return {
@@ -34,8 +34,10 @@ function generateLocalReply(userText, liveHackathons = []) {
     const mod = MODULES[Math.floor(Math.random() * MODULES.length)];
     return {
       role: 'assistant',
-      content: `#### 🎯 Quick Hackathon Challenge (from Module ${mod.num}: ${mod.title})\n\n**Question:** ${mod.quiz.question}\n\n${mod.quiz.options.map((o, i) => `**${String.fromCharCode(65 + i)})** ${o}`).join('\n')}\n\n> **Answer:** **${String.fromCharCode(65 + mod.quiz.answer)}** — ${mod.quiz.explanation}`,
-      followups: ['Quiz me again!', 'Open this lesson in Academy', 'How do judges score projects?'],
+      content: `#### 🎯 Quick Hackathon Challenge (from Module ${mod.num}: ${mod.title})\n\n**Question:** ${mod.quiz.question}\n\n${mod.quiz.options.map((o, i) => `**${String.fromCharCode(65 + i)})** ${o}`).join('\n')}\n\nPick your answer before reading on.
+
+**Answer:** **${String.fromCharCode(65 + mod.quiz.answer)}** — ${mod.quiz.explanation}`,
+      followups: ['Quiz me again!', 'How do judges score projects?'],
     };
   }
 
@@ -43,28 +45,6 @@ function generateLocalReply(userText, liveHackathons = []) {
   const lessonNum = q.match(/\bmodule (\d+)/);
   const lesson = lessonNum && MODULES[Number(lessonNum[1]) - 1];
   if (lesson) return lessonReply(lesson);
-
-  // Critique of the user's own idea
-  const own = userText.match(/idea: "(.*?)" for (.*?)\. Magic demo moment: (.*?)\. Suggest/);
-  if (own) {
-    return {
-      role: 'assistant',
-      content: `#### 🔍 Critique: ${own[1]}\n\n- **User:** ${own[2]}. Can you name one real person like this and ask them about the problem today?\n- **Demo moment:** ${own[3]}. It should work in under 60 seconds with one click or one sentence.\n- **Scope:** build only the path to that moment. Skip login and settings.\n- **Stack:** plain web app or Next.js, Supabase if you must store data, Vercel to deploy.\n- **Sponsor tracks:** pick 1–2 sponsor APIs that the core flow really needs.\n\n*The built-in mentor gives general checks. Turn on Live AI for a critique of the idea itself.*`,
-      followups: ['Build a 24-hour timeline', 'Write my 3-minute pitch script'],
-    };
-  }
-
-  // Game plan for one event
-  const ev = userText.match(/game plan.*?for "(.*?)"/i);
-  if (ev) {
-    const h = liveHackathons.find((x) => x.title === ev[1]);
-    const facts = h ? `- **Ends:** ${h.endDate || h.dates}\n- **Mode:** ${h.mode}\n- **Themes:** ${(h.themes || []).join(', ')}\n- [Read the official rules ↗](${h.url})\n` : '';
-    return {
-      role: 'assistant',
-      content: `#### 🗺️ Game plan: ${ev[1]}\n\n${facts}\n1. Read the rules and judging criteria before picking an idea.\n2. Pick one problem that fits a listed theme.\n3. Hours 0–2 setup, 2–12 core flow, 12–18 polish then freeze, 18–22 video and submit, 22–24 rehearse.`,
-      followups: ['Give me 3 winning hackathon ideas', 'Checklist before submitting'],
-    };
-  }
 
   if (/checklist/.test(q) && !/join/.test(q)) {
     return {
@@ -75,10 +55,6 @@ function generateLocalReply(userText, liveHackathons = []) {
   }
   if (/essential tools|tools to install/.test(q)) return lessonReply(MODULES[2]);
   if (/ai agent|prompting/.test(q)) return lessonReply(MODULES[7]);
-  if (/open this lesson/.test(q)) {
-    return { role: 'assistant', content: '#### 🎓 Open the Academy\n\nTap **0 → Hero Academy** in the menu and pick the module named in the quiz.', followups: ['Quiz me again!'] };
-  }
-
   // Live hackathon recommendations
   if (/\b(recommend|upcoming|open now|events?|live hackathons?)\b|find .*hack|high-prize/.test(q)) {
     const wantBeginner = /begin|first|easy|new|zero|student/.test(q);
@@ -103,7 +79,7 @@ function generateLocalReply(userText, liveHackathons = []) {
 
     return {
       role: 'assistant',
-      content: `#### 🔴 Live Matching Hackathons (${top.length} picks)\n\n${bullets}\n\n💡 *Tip: Go to the **Live Hackathons** tab to apply 10+ filters by prize, platform, theme, region, and deadline!*`,
+      content: `#### 🔴 Live Matching Hackathons (${top.length} picks)\n\n${bullets}\n\n💡 *Tip: Go to the **Events** page to filter by prize, theme, region and deadline.*`,
       followups: ['Build a 24-hour timeline', 'Pick a winning idea for one of these', 'Beginner checklist before joining'],
     };
   }
@@ -115,9 +91,9 @@ function generateLocalReply(userText, liveHackathons = []) {
       content: `#### 🏆 Advanced Winning Strategy & Judging Table Secrets
 
 1. **Score Against the 4 Pillars:** Impact/Problem Fit • Innovation • Technical Execution/Feasibility • UX & Demo Clarity.
-2. **Win the First 90 Seconds:** At big events, judges scan your thumbnail, tagline, and opening 15s of your video first — make them razor-sharp!
-3. **Sponsor Track Stacking:** Build **one** coherent app that naturally uses 1–2 sponsor APIs so you qualify for BOTH the Grand Prize AND Best Use of [Sponsor] bounties (niche tracks often have 10× fewer competitors!).
-4. **Prize Payout Prep (Real World!):** Keep team prize-split agreements in writing before submitting. Expect KYC + tax forms (**W-9** US / **W-8BEN** international) and **30–60 day** payout windows on Devpost/major platforms.
+2. **Win the First 90 Seconds:** Judges have many projects to see, so make your title, tagline and opening seconds clear.
+3. **Sponsor Track Stacking:** Build **one** coherent app that naturally uses 1–2 sponsor APIs so you qualify for BOTH the Grand Prize AND Best Use of [Sponsor] bounties.
+4. **Prize Payout Prep (Real World!):** Keep team prize-split agreements in writing before submitting. Expect KYC + tax forms (**W-9** US / **W-8BEN** international) and check the event rules for payout timing.
 5. **Multiply Post-Win Value:** Post a 30s demo GIF within 48h, keep your live URL up for 3+ months, and tag sponsors/organizers!`,
       followups: ['Write my 3-minute pitch script', 'Check Pre-Submission checklist', 'Recommend high-prize hackathons'],
     };
@@ -174,7 +150,7 @@ function generateLocalReply(userText, liveHackathons = []) {
 6. **Impact / Proof (15s):** Real test metric, latency, or user feedback.
 7. **What’s Next & Team (10s):** Bold vision + *"Thank you — we’d love your questions!"*
 
-**Practice Rule:** Time yourself aloud 4 times and finish around **2:40–2:45** so you never get cut off! Open the **Pitch Timer** in **Builder Toolkit** to rehearse now.`,
+**Practice Rule:** Time yourself aloud 4 times and finish around **2:40–2:45** so you never get cut off! Open the **Pitch Timer** in **Toolkit** to rehearse now.`,
       followups: ['Common judge Q&A traps', 'How to record a 2-min demo video', 'Judging rubric breakdown'],
     };
   }
@@ -194,7 +170,7 @@ function generateLocalReply(userText, liveHackathons = []) {
 - **Hours 21–22 (EARLY SUBMIT):** Submit draft on Devpost/Unstop/Devfolio!
 - **Hours 22–24 (Rehearse):** Practice your 3-minute pitch 4× aloud targeting **2:45**.
 
-Use the interactive **Timeline Generator** in **Builder Toolkit** for 24h, 36h, or 48h events!`,
+Use the interactive **Timeline Generator** in **Toolkit** for 24h, 36h, or 48h events!`,
       followups: ['What should I cut from my MVP?', 'Write my 3-minute pitch script', 'Checklist before submitting'],
     };
   }
@@ -216,10 +192,10 @@ Use the interactive **Timeline Generator** in **Builder Toolkit** for 24h, 36h, 
 3. **Zero-Anxiety Disaster / Campus Safety Navigator** *(Maps / IoT / Social Good)*
    Real-time crowd-sourced hazard pinboard with offline fallback checklist and one-tap SOS location card.
 
-4. **Hyper-Personal Exam & Skill Coach** *(Education / AI)*
+4. **Personal Exam & Skill Coach** *(Education / AI)*
    Upload a syllabus PDF → auto-generates adaptive flashcards, spoken mini-quizzes, and weak-spot tracking.
 
-**Quick Check:** Aim for **16+/20** on our Idea Validator in the **Builder Toolkit** before locking your build!`,
+**Quick Check:** Aim for **16+/20** on our Idea Validator in the **Toolkit** before locking your build!`,
       followups: ['Help me pick a tech stack', 'Build a 24-hour timeline', 'How do judges score ideas?'],
     };
   }
@@ -234,9 +210,9 @@ Use the interactive **Timeline Generator** in **Builder Toolkit** for 24h, 36h, 
 2. **Pick Your First Event:** Start with a **Free, Online, Beginner-Friendly** event (like MLH Global Hack Week or Devpost open tracks).
 3. **Prepare Before Hour 0:** Create accounts on GitHub, Devpost/Unstop/Devfolio, Vercel, and Canva. Test \`git push\` once.
 4. **Keep Scope Tiny:** Your #1 goal is **one working live flow + a 2-minute video** submitted 2 hours before the deadline!
-5. **Learn & Network:** Finishing puts you ahead of **50%+ of registered participants** and gives you a real portfolio project.
+5. **Learn & Network:** Finishing gives you a real portfolio project.
 
-Ready to dive deeper? Start **Module 1** in the **0 → Hero Academy**!`,
+Ready to dive deeper? Start **Module 1** in **Lessons**!`,
       followups: ['Essential tools to install', 'Solo vs team — what is better?', 'Recommend beginner hackathons open now'],
     };
   }
@@ -244,7 +220,7 @@ Ready to dive deeper? Start **Module 1** in the **0 → Hero Academy**!`,
   // Fallback intelligent mentor answer
   return {
     role: 'assistant',
-    content: `I’d love to help with **"${userText}"**!\n\nHere are the fastest ways I can guide you right now:\n- **From Zero:** Ask *"Explain hackathons from zero"* or jump into **0 → Hero Academy**\n- **Building:** Ask *"Give me 3 winning AI ideas"*, *"Best free tech stack"*, or *"Build a 24-hour timeline"*\n- **Winning:** Ask *"Write my 3-minute pitch"*, *"How do judges score?"*, or *"Sponsor track strategy"*\n- **Live Events:** Ask *"Recommend beginner hackathons open now"* or *"Show high-prize AI hackathons"*\n\n💡 *Want unlimited free-form live AI conversations? Connect your optional Gemini / OpenAI / Groq / OpenRouter key inside **Access & Settings**!*`,
+    content: `I’d love to help with **"${userText}"**!\n\nHere are the fastest ways I can guide you right now:\n- **From Zero:** Ask *"Explain hackathons from zero"* or open **Lessons**\n- **Building:** Ask *"Give me 3 winning AI ideas"*, *"Best free tech stack"*, or *"Build a 24-hour timeline"*\n- **Winning:** Ask *"Write my 3-minute pitch"*, *"How do judges score?"*, or *"Sponsor track strategy"*\n- **Live Events:** Ask *"Recommend beginner hackathons open now"* or *"Show high-prize AI hackathons"*\n\n💡 *Want unlimited free-form live AI conversations? Connect your optional Gemini / OpenAI / Groq / OpenRouter key in **Settings**.*`,
     followups: [
       'Explain hackathons from zero',
       'Give me 3 winning hackathon ideas',
@@ -278,10 +254,10 @@ ${liveSummary}`;
 
       if (prov === 'gemini') {
         const targetModel = llmConfig.model || 'gemini-3.6-flash';
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(llmConfig.apiKey)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent`;
         const r = await fetch(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': llmConfig.apiKey },
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: messages.slice(-10).map((m) => ({
@@ -325,11 +301,11 @@ ${liveSummary}`;
         };
       }
       const fallback = generateLocalReply(latestUser, liveHackathons);
-      fallback.content = `⚠️ *Live LLM note: ${data?.error || 'Could not reach provider'}. Switching smoothly to built-in expert mentor:*\n\n${fallback.content}`;
+      fallback.content = `⚠️ *Live LLM note: ${data?.error || 'Could not reach provider'}. Using the offline guide instead:*\n\n${fallback.content}`;
       return fallback;
     } catch (err) {
       const fallback = generateLocalReply(latestUser, liveHackathons);
-      fallback.content = `⚠️ *Offline fallback (${err.message}). Built-in expert mentor replied:*\n\n${fallback.content}`;
+      fallback.content = `⚠️ *Offline fallback (${err.message}). Offline guide reply:*\n\n${fallback.content}`;
       return fallback;
     }
   }

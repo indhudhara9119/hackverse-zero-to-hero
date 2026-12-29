@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HackVerse — Hackathon Preparation & Live Opportunities Platform</title>
-  <meta name="description" content="Structured hackathon curriculum, live multi-platform event discovery, engineering toolkit, and interactive mentor workspace." />
-  <meta name="theme-color" content="#0a0a0b" />
+  <title>HackVerse — Learn, find and finish hackathons</title>
+  <meta name="description" content="Free hackathon lessons, open events and planning tools for first-time and returning builders." />
+  <meta name="theme-color" content="#0b0d12" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://indhudhara9119.github.io/hackverse-zero-to-hero/" />
-  <meta property="og:title" content="HackVerse — Hackathon Preparation & Live Opportunities Platform" />
-  <meta property="og:description" content="Structured hackathon curriculum, live multi-platform event discovery, engineering toolkit, and interactive mentor workspace." />
+  <meta property="og:title" content="HackVerse — Learn, find and finish hackathons" />
+  <meta property="og:description" content="Free hackathon lessons, open events and planning tools for first-time and returning builders." />
   <meta property="og:image" content="https://indhudhara9119.github.io/hackverse-zero-to-hero/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -19,315 +19,34 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://indhudhara9119.github.io/hackverse-zero-to-hero/" />
-  <meta name="twitter:title" content="HackVerse — Hackathon Preparation & Live Opportunities Platform" />
-  <meta name="twitter:description" content="Structured hackathon curriculum, live multi-platform event discovery, engineering toolkit, and interactive mentor workspace." />
+  <meta name="twitter:title" content="HackVerse — Learn, find and finish hackathons" />
+  <meta name="twitter:description" content="Free hackathon lessons, open events and planning tools for first-time and returning builders." />
   <meta name="twitter:image" content="https://indhudhara9119.github.io/hackverse-zero-to-hero/og.png" />
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Animated Opening Landing Screen -->
-  <div id="welcomeSplash" class="splash-screen hidden" role="dialog" aria-modal="true" aria-label="Welcome to HackVerse">
-    <canvas id="splashCanvas" class="splash-canvas" aria-hidden="true"></canvas>
-    <div class="splash-vignette" aria-hidden="true"></div>
-
-    <div class="splash-inner">
-      <header class="splash-topbar">
-        <div class="splash-brand">
-          <div class="brand-logo mark-sm" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
-          </div>
-          <span>HackVerse</span>
-          <span class="splash-version">v2.0</span>
-        </div>
-        <button class="splash-skip-btn" id="splashSkipBtn">Skip intro</button>
-      </header>
-
-      <main class="splash-center">
-        <div class="splash-eyebrow reveal-1">
-          <span class="status-dot"></span>
-          <span>Hackathon Engineering Platform</span>
-        </div>
-
-        <h1 class="splash-headline reveal-2">
-          Build what <em>ships.</em>
-        </h1>
-
-        <p class="splash-lead reveal-3">
-          From first commit to winning demo — structured curriculum, live event intelligence,
-          and practical builder tools in one focused workspace.
-        </p>
-
-        <figure class="splash-quote-wrap reveal-4" aria-live="polite">
-          <blockquote class="splash-quote" id="splashQuoteText">
-            “Talk is cheap. Show me the code.”
-          </blockquote>
-          <figcaption class="splash-quote-meta">
-            <span id="splashQuoteAuthor">Linus Torvalds</span>
-            <span class="meta-sep">·</span>
-            <span id="splashQuoteRole">Creator of Linux &amp; Git</span>
-          </figcaption>
-          <div class="splash-quote-bar">
-            <div class="splash-quote-fill" id="splashQuoteFill"></div>
-          </div>
-        </figure>
-
-        <div class="splash-actions reveal-5">
-          <button class="btn-primary splash-cta" id="splashSignInBtn">
-            Sign in to workspace
-          </button>
-          <button class="btn-secondary splash-cta" id="splashEnterBtn">
-            Continue as guest
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-      </main>
-
-      <footer class="splash-footer reveal-5">
-        <div class="splash-stats">
-          <span><strong>14</strong> Modules</span>
-          <span class="meta-sep">·</span>
-          <span><strong>5</strong> Live Platforms</span>
-          <span class="meta-sep">·</span>
-          <span><strong>6</strong> Builder Tools</span>
-          <span class="meta-sep">·</span>
-          <span>OAuth Ready</span>
-        </div>
-        <div class="splash-hint">Press <kbd>Enter</kbd> to enter workspace</div>
-      </footer>
+  <a class="skip" id="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#/home"><img src="./icon.svg" alt="" width="28" height="28"> HackVerse</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a>
+      <a href="#/academy" data-nav="academy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 012-2h13v18H6a2 2 0 01-2-2zm0 0a2 2 0 012-2h13"/></svg><span>Lessons</span></a>
+      <a href="#/events" data-nav="events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v16H5zM5 10h14M9 3v4M15 3v4"/></svg><span>Events</span></a>
+      <a href="#/mentor" data-nav="mentor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Mentor</span></a>
+      <a href="#/toolkit" data-nav="toolkit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM9 7V4h6v3M4 12h16"/></svg><span>Toolkit</span></a>
+    </nav>
+    <div class="row">
+      <button class="icon" id="theme" aria-label="Change theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></svg></button>
+      <a class="icon" href="#/settings" data-nav="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M8 15v4"/></svg></a>
     </div>
-  </div>
-
-  <!-- Main Application Shell -->
-  <div class="app-shell">
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
-        </div>
-        <div class="brand-text">
-          <div class="brand-name">HackVerse</div>
-          <div class="brand-sub" data-i18n="brandSub">Builder Workspace</div>
-        </div>
-        <button class="icon-btn mobile-close" id="mobileCloseBtn" aria-label="Close menu">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <div class="xp-card">
-        <div class="xp-row">
-          <span class="xp-label" id="userRankLabel">Level 0 · Beginner</span>
-          <span class="xp-value" id="userXpLabel">0 XP</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
-        </div>
-        <div class="xp-meta">
-          <span id="completedCountLabel">0 / 14 modules</span>
-          <span id="savedCountLabel">0 saved</span>
-        </div>
-      </div>
-
-      <div class="nav-section-label">Workspace</div>
-      <nav class="nav-list" aria-label="Main navigation">
-        <button class="nav-item active" data-view="home">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
-          </span>
-          <span data-i18n="navHome">Overview</span>
-        </button>
-        <button class="nav-item" data-view="academy">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
-          </span>
-          <span data-i18n="navAcademy">Academy</span>
-          <span class="nav-badge" id="navAcademyBadge">14</span>
-        </button>
-        <button class="nav-item" data-view="hackathons">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
-          </span>
-          <span data-i18n="navUpdates">Live Events</span>
-          <span class="nav-badge live-badge" id="navLiveBadge">LIVE</span>
-        </button>
-        <button class="nav-item" data-view="mentor">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
-          </span>
-          <span data-i18n="navMentor">Mentor</span>
-        </button>
-        <button class="nav-item" data-view="toolkit">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-          </span>
-          <span data-i18n="navToolkit">Toolkit</span>
-        </button>
-
-        <div class="nav-section-label" style="margin-top: 14px">System</div>
-        <button class="nav-item" data-view="permissions">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
-          </span>
-          <span data-i18n="navPermissions">Account &amp; Settings</span>
-        </button>
-      </nav>
-
-      <!-- Account Footer -->
-      <div class="sidebar-account" id="sidebarAccount">
-        <button class="account-chip" id="sidebarAccountBtn" title="Manage account">
-          <div class="avatar-circle" id="sidebarAvatar">G</div>
-          <div class="account-meta">
-            <div class="account-name" id="sidebarUserName">Guest Builder</div>
-            <div class="account-email" id="sidebarUserSub">Sign in to sync profile</div>
-          </div>
-        </button>
-      </div>
-    </aside>
-
-    <!-- Main Area -->
-    <div class="main-area">
-      <!-- Top Bar -->
-      <header class="topbar">
-        <div class="topbar-left">
-          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-          </button>
-          <div class="global-search-wrap">
-            <span class="search-icon" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            </span>
-            <input
-              type="text"
-              id="globalSearchInput"
-              class="global-search"
-              placeholder="Search modules, events, stacks, or ask mentor... (Ctrl+K)"
-              data-i18n-placeholder="globalSearchPlaceholder"
-            />
-          </div>
-        </div>
-        <div class="topbar-right">
-          <button class="pill-btn perm-pill" id="permPillBtn" title="Account & Settings">
-            <span class="dot" id="permDot"></span>
-            <span data-i18n="permissionsPill">Settings</span>
-          </button>
-          <button class="icon-btn" id="themeToggleBtn" title="Toggle theme" aria-label="Toggle theme"></button>
-          <button class="btn-secondary topbar-auth-btn" id="topbarAuthBtn">Sign in</button>
-          <button class="btn-primary-sm" id="quickAskBtn" data-i18n="askMentorBtn">Ask Mentor</button>
-        </div>
-      </header>
-
-      <!-- Scrollable View Container -->
-      <main class="content" id="viewContainer">
-        <section id="view-home" class="view active"></section>
-        <section id="view-academy" class="view"></section>
-        <section id="view-hackathons" class="view"></section>
-        <section id="view-mentor" class="view"></section>
-        <section id="view-toolkit" class="view"></section>
-        <section id="view-permissions" class="view"></section>
-      </main>
-    </div>
-  </div>
-
-  <!-- Auth Modal (Google, GitHub, Apple, Email) -->
-  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-    <div class="modal-card auth-card">
-      <button class="icon-btn modal-close-btn" id="authCloseBtn" aria-label="Close sign in dialog">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-
-      <div id="authMainStep">
-        <div class="auth-header">
-          <div class="brand-logo mark-sm" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
-          </div>
-          <h2 id="authModalTitle">Sign in to HackVerse</h2>
-          <p id="authModalSub">Choose a sign-in method to manage your profile and saved workspace.</p>
-          <span class="auth-mode-badge" id="authModeBadge">Local Demo Auth</span>
-        </div>
-
-        <div class="oauth-stack">
-          <button class="oauth-btn" data-oauth="google">
-            <svg width="17" height="17" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
-            <span>Continue with Google (Gmail)</span>
-          </button>
-          <button class="oauth-btn" data-oauth="github">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
-            <span>Continue with GitHub</span>
-          </button>
-          <button class="oauth-btn" data-oauth="apple">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-            <span>Continue with Apple</span>
-          </button>
-        </div>
-
-        <div class="auth-divider"><span>or continue with email</span></div>
-
-        <div class="auth-tabs" role="tablist">
-          <button class="auth-tab active" data-auth-tab="signin" role="tab">Sign In</button>
-          <button class="auth-tab" data-auth-tab="signup" role="tab">Create Account</button>
-        </div>
-
-        <form id="authEmailForm" class="auth-form" novalidate>
-          <div id="authNameGroup" class="hidden">
-            <label for="authNameInput">Full Name</label>
-            <input id="authNameInput" class="form-input" type="text" placeholder="Alex Rivera" autocomplete="name" />
-          </div>
-          <div>
-            <label for="authEmailInput">Email Address</label>
-            <input id="authEmailInput" class="form-input" type="email" placeholder="you@gmail.com" autocomplete="email" required />
-          </div>
-          <div>
-            <label for="authPasswordInput">Password</label>
-            <input id="authPasswordInput" class="form-input" type="password" placeholder="Minimum 8 characters" autocomplete="current-password" required />
-            <div class="pw-strength hidden" id="pwStrengthWrap">
-              <div class="pw-strength-bar"><span id="pwStrengthFill"></span></div>
-              <small id="pwStrengthLabel"></small>
-            </div>
-          </div>
-          <div class="auth-error hidden" id="authErrorBox"></div>
-          <button type="submit" class="btn-primary auth-submit-btn" id="authSubmitBtn">Sign In</button>
-        </form>
-
-        <p class="auth-note">
-          Need live Google / GitHub / Apple OAuth? Connect your Supabase project in <strong>Account &amp; Settings</strong>.
-        </p>
-      </div>
-
-      <!-- Simulated OAuth Consent Step (for instant demo on static hosting) -->
-      <div id="authOAuthStep" class="hidden">
-        <div class="auth-header">
-          <div class="oauth-badge-lg" id="oauthStepIcon"></div>
-          <h2 id="oauthStepTitle">Continue with Google</h2>
-          <p id="oauthStepSub">Local Demo Mode — confirm your profile details to create a local session. Configure Supabase Auth in Settings for live OAuth.</p>
-        </div>
-        <form id="oauthLocalForm" class="auth-form" novalidate>
-          <div>
-            <label for="oauthNameInput">Display Name</label>
-            <input id="oauthNameInput" class="form-input" type="text" placeholder="Your Name" required />
-          </div>
-          <div>
-            <label for="oauthEmailInput">Account Email</label>
-            <input id="oauthEmailInput" class="form-input" type="email" placeholder="you@gmail.com" required />
-          </div>
-          <div class="auth-error hidden" id="oauthErrorBox"></div>
-          <button type="submit" class="btn-primary auth-submit-btn" id="oauthConfirmBtn">Continue</button>
-          <button type="button" class="btn-ghost auth-submit-btn" id="oauthBackBtn">Back to sign-in options</button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Container -->
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
-
-  <!-- App Modules -->
-  <script type="module" src="./js/app.js?v=7"></script>
+  </header>
+  <main id="main" tabindex="-1"><noscript>HackVerse needs JavaScript to run.</noscript></main>
+  <footer class="footer"><a href="#/about">About and privacy</a></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
