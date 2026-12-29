@@ -1,52 +1,28 @@
-const CACHE_NAME = 'hackverse-v7';
-const STATIC_ASSETS = [
-  './',
-  './index.html',
-  './styles.css?v=7',
-  './icon.svg',
-  './icon-192.png',
-  './icon-512.png',
-  './manifest.json',
-  './js/app.js?v=7',
-  './js/auth.js',
-  './js/icons.js',
-  './js/i18n.js',
-  './js/curriculum.js',
-  './js/agent.js',
-  './js/hackathons.js',
-  './js/tools.js',
-];
+// Network first, so visitors always get the newest version; cache is the offline backup
+const CACHE = 'hackverse-v8';
+const FILES = ['./', './index.html', './styles.css', './icon.svg', './manifest.json', './data/hackathons-snapshot.json',
+  ...['app', 'router', 'store', 'ui', 'events-data', 'hackathons', 'recommend', 'curriculum', 'agent', 'tools'].map((n) => `./js/${n}.js`),
+  ...['home', 'card', 'academy', 'events', 'mentor', 'toolkit', 'settings', 'about'].map((n) => `./js/views/${n}.js`)];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS)).catch(() => {})
-  );
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
   self.skipWaiting();
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
   self.clients.claim();
 });
-
-self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  if (url.pathname.includes('/api/') || url.pathname.includes('hackathons-snapshot.json')) {
-    return;
-  }
-  event.respondWith(
-    fetch(event.request)
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(
+    fetch(e.request)
       .then((res) => {
-        if (res && res.status === 200 && event.request.method === 'GET') {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
         }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });

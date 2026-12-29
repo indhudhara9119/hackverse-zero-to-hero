@@ -1,14 +1,13 @@
 {
-  "name": "hackverse-zero-to-hero-agent",
-  "version": "1.0.0",
-  "description": "Zero-to-Hero Hackathon Academy, Interactive AI Mentor Agent, Toolkit, and Live Filterable Hackathon Updates Hub",
-  "main": "server.js",
+  "name": "hackverse",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hackathon lessons, event finder and builder tools",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "start": "node scripts/serve.js",
+    "sync": "node scripts/sync-snapshot.js",
+    "test": "node --test"
   },
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "license": "MIT"
+  "engines": { "node": ">=20" }
 }
